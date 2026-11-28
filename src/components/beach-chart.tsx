@@ -13,6 +13,14 @@
  * May-August; the de-duplicated total also reconciles with Aruba
  * airport's recorded 2000 traffic). The Caribbean aggregate's 2000 value
  * is reduced by the same 133,587.
+ *
+ * The 'share' chart derives the Caribbean's percentage of the combined
+ * Florida + Caribbean passenger flow from the same T-100 series. The
+ * 'fares' chart is a different source: BTS DB1B (10% ticket sample),
+ * average Q1 nonstop one-way fare, both directions pooled, converted to
+ * 2025 dollars with CPI-U. San Juan is the only Caribbean destination in
+ * DB1B — Aruba, Cancún and Punta Cana are international and have no
+ * public fare history.
  */
 
 const YEARS = [
@@ -46,6 +54,24 @@ const SAN_JUAN = [
   229836, 298178, 221563, 380369, 460064, 555702, 635125, 577845,
 ];
 
+/** Caribbean share (%) of the combined Florida + Caribbean flow. */
+const CB_SHARE = [
+  21.0, 18.5, 19.8, 19.6, 16.4, 14.7, 14.6, 16.8, 15.8, 16.2, 17.8, 14.5,
+  14.5, 15.2, 15.9, 15.9, 16.0, 15.2, 13.9, 15.6, 17.0, 16.2, 18.6, 21.3,
+  22.7, 23.5,
+];
+
+/** Average Q1 nonstop one-way fares in 2025 dollars (BTS DB1B). */
+const FARE_FL = [
+  284, 259, 256, 263, 234, 202, 216, 239, 254, 241, 247, 244, 269, 254, 273,
+  280, 267, 239, 207, 209, 186, 108, 201, 227, 221, 185,
+];
+
+const FARE_SJU = [
+  417, 400, 410, 387, 343, 327, 306, 298, 308, 299, 280, 340, 349, 327, 360,
+  384, 337, 290, 279, 340, 206, 171, 234, 264, 257, 214,
+];
+
 const W = 760;
 const H = 440;
 const M = { top: 46, right: 20, bottom: 34, left: 64 };
@@ -62,6 +88,22 @@ function fmtTick(v: number): string {
   return `${(v / 1_000_000).toFixed(2)}M`;
 }
 
+function fmtPct(v: number): string {
+  return `${v}%`;
+}
+
+function fmtUsd(v: number): string {
+  return `$${v}`;
+}
+
+type TickFormat = 'pax' | 'pct' | 'usd';
+
+const TICK_FORMATTERS: Record<TickFormat, (v: number) => string> = {
+  pax: fmtTick,
+  pct: fmtPct,
+  usd: fmtUsd,
+};
+
 type Annotation = Readonly<{
   year: number;
   lines: readonly string[];
@@ -70,6 +112,8 @@ type Annotation = Readonly<{
   dy: number;
   anchor: 'start' | 'middle' | 'end';
   color?: string;
+  /** Which series the label attaches to. Defaults to the first series. */
+  seriesIdx?: number;
 }>;
 
 type Series = Readonly<{
@@ -83,18 +127,22 @@ type ChartSpec = Readonly<{
   ariaLabel: string;
   yMax: number;
   yTicks: readonly number[];
+  tickFormat: TickFormat;
   series: readonly Series[];
   annotations: readonly Annotation[];
   notes: readonly Annotation[];
 }>;
 
-const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
+type ChartKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares';
+
+const CHARTS: Record<ChartKind, ChartSpec> = {
   florida: {
     title: 'Passengers from Boston Logan: Florida vs. the Caribbean & Mexico',
     ariaLabel:
       'Line chart of passengers from Boston Logan to six Florida airports versus five Caribbean and Mexico destinations, 2000 to 2025. Florida peaks and flattens while the Caribbean keeps climbing.',
     yMax: 6_400_000,
     yTicks: [0, 1_600_000, 3_200_000, 4_800_000, 6_400_000],
+    tickFormat: 'pax',
     series: [
       { data: FLORIDA, color: BLUE, endLabel: 'Florida (6 airports)  5,390,523' },
       {
@@ -129,6 +177,7 @@ const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
       'Line chart of Boston to Aruba passengers from 2000 to 2025, annotated with the 2000 charter-era peak, the 2005 Holloway disappearance, JetBlue starting nonstops in 2007, Delta joining in 2018, the 2020 COVID dip, and the 2025 all-time high.',
     yMax: 400_000,
     yTicks: [0, 100_000, 200_000, 300_000, 400_000],
+    tickFormat: 'pax',
     series: [{ data: ARUBA, color: ORANGE }],
     annotations: [
       {
@@ -182,6 +231,7 @@ const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
       'Line chart of Boston to San Juan passengers from 2000 to 2025, annotated with Hurricane Maria in 2017, the 2018 trough, and the 2024 all-time high.',
     yMax: 750_000,
     yTicks: [0, 250_000, 500_000, 750_000],
+    tickFormat: 'pax',
     series: [{ data: SAN_JUAN, color: TEAL }],
     annotations: [
       {
@@ -208,11 +258,75 @@ const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
     ],
     notes: [],
   },
+  share: {
+    title: "The Caribbean's share of Boston's beach traffic, 2000–2025",
+    ariaLabel:
+      'Line chart of the Caribbean and Mexico share of combined Boston Logan traffic to Florida and the Caribbean, 2000 to 2025. The share falls from 21 percent in 2000 to a low of 13.9 percent in 2018, then climbs to 23.5 percent in 2025.',
+    yMax: 100,
+    yTicks: [0, 25, 50, 75, 100],
+    tickFormat: 'pct',
+    series: [{ data: CB_SHARE, color: ORANGE }],
+    annotations: [
+      {
+        year: 2000,
+        lines: ['2000: 21%'],
+        dx: 10,
+        dy: -14,
+        anchor: 'start',
+      },
+      {
+        year: 2018,
+        lines: ['2018: the low, 13.9%'],
+        dx: 0,
+        dy: 36,
+        anchor: 'middle',
+      },
+      {
+        year: 2025,
+        lines: ['2025: 23.5%'],
+        dx: -4,
+        dy: -16,
+        anchor: 'end',
+      },
+    ],
+    notes: [],
+  },
+  fares: {
+    title: "Average winter fare from Boston, in today's dollars",
+    ariaLabel:
+      'Line chart of average first-quarter nonstop one-way fares from Boston to Florida and San Juan in 2025 dollars, 2000 to 2025. Both fall over the period; San Juan jumps when American leaves in 2011 and falls again when competitors arrive after 2019.',
+    yMax: 450,
+    yTicks: [0, 150, 300, 450],
+    tickFormat: 'usd',
+    series: [
+      { data: FARE_FL, color: BLUE, endLabel: 'Florida (6 airports)  $185' },
+      { data: FARE_SJU, color: TEAL, endLabel: 'San Juan  $214' },
+    ],
+    annotations: [
+      {
+        year: 2011,
+        lines: ['2011: American leaves', 'and San Juan fares jump'],
+        dx: 0,
+        dy: -48,
+        anchor: 'middle',
+        seriesIdx: 1,
+      },
+      {
+        year: 2021,
+        lines: ['2021: COVID'],
+        dx: 0,
+        dy: 34,
+        anchor: 'middle',
+        seriesIdx: 0,
+      },
+    ],
+    notes: [],
+  },
 };
 
 export function BeachChart({
   kind,
-}: Readonly<{ kind: 'florida' | 'aruba' | 'san-juan' }>) {
+}: Readonly<{ kind: ChartKind }>) {
   const spec = CHARTS[kind];
   const x = (year: number) =>
     M.left + ((year - 2000) / 25) * PLOT_W;
@@ -294,7 +408,7 @@ export function BeachChart({
               fill="currentColor"
               fillOpacity={0.7}
             >
-              {fmtTick(t)}
+              {TICK_FORMATTERS[spec.tickFormat](t)}
             </text>
           </g>
         ))}
@@ -341,7 +455,7 @@ export function BeachChart({
           </g>
         ))}
         {spec.annotations.map((a, i) =>
-          renderLabel(a, spec.series[0].data, `a${i}`, false),
+          renderLabel(a, spec.series[a.seriesIdx ?? 0].data, `a${i}`, false),
         )}
         {spec.notes.map((a, i) => (
           <g key={`n${i}`}>
