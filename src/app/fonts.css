@@ -1,0 +1,27 @@
+/*
+ * Figtree, self-hosted (the neutral Astryx theme's font).
+ *
+ * The theme package loads Figtree from Google Fonts via a CSS @import
+ * (see @astryxdesign/theme-neutral/fonts.css). That chain — page CSS first,
+ * then the imported stylesheet, then the font files from a second origin —
+ * made the font arrive well after first paint, and the fallback-to-Figtree
+ * swap visibly reflowed every page (layout shift).
+ *
+ * This file replaces that import (removed in src/astryx-themes.ts): the
+ * font is a single variable-weight woff2 (latin subset, weights 400-700 —
+ * the same file Google serves for each requested weight), hosted from
+ * /fonts so it downloads from the site's own origin, preloaded from the
+ * root layout.
+ *
+ * font-display: optional — the browser may use the fallback stack for a
+ * page view if the font misses the brief load window, but it never swaps
+ * mid-page, so text never jumps. With the preload, Figtree is ready before
+ * first paint in practice.
+ */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url('/fonts/figtree.woff2') format('woff2');
+}
