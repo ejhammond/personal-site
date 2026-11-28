@@ -7,6 +7,10 @@
  *
  * Data: BTS T-100 segment passengers, nonstop to/from Boston Logan, both
  * directions, calendar years 2000-2025 (see the article for the story).
+ * One correction: Aruba 2000 is 142,411 here, not the 275,998 in the
+ * published T-100 — the dominant charter carrier's 2000 filing duplicates
+ * one month four times (see the article's data note). The Caribbean
+ * aggregate's 2000 value is reduced by the same 133,587.
  */
 
 const YEARS = [
@@ -23,13 +27,13 @@ const FLORIDA = [
 ];
 
 const CARIBBEAN = [
-  895609, 575511, 541322, 563966, 677460, 654023, 581859, 646593, 608248,
+  762022, 575511, 541322, 563966, 677460, 654023, 581859, 646593, 608248,
   556177, 644951, 558507, 546729, 588962, 591695, 610697, 659248, 698986,
   710523, 866330, 459522, 844007, 1144153, 1432029, 1597606, 1660371,
 ];
 
 const ARUBA = [
-  275998, 85389, 99738, 78511, 110026, 123079, 103306, 94922, 98895, 113910,
+  142411, 85389, 99738, 78511, 110026, 123079, 103306, 94922, 98895, 113910,
   105182, 102495, 101839, 106972, 104725, 107224, 121261, 151514, 174655,
   220886, 73840, 168129, 232173, 293552, 325026, 343062,
 ];
