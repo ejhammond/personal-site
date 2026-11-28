@@ -1,5 +1,7 @@
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
+import './fonts.css';
+import './top-nav.css';
 import { Theme } from '@astryxdesign/core/theme';
 import { themes, defaultThemeSlug } from '@/astryx-themes';
 import { AppShell } from '@astryxdesign/core/AppShell';
@@ -28,15 +30,13 @@ export default async function RootLayout({
 }) {
   return (
     <html lang="en">
-      {/* Preconnect for the Google Fonts @import in the Astryx theme's
-          fonts.css (see src/astryx-themes.ts): the font stylesheet is
-          fetched from fonts.googleapis.com and the files from
-          fonts.gstatic.com, so set both connections up while the page's
-          own CSS loads instead of after. React 19 hoists these to <head>. */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      {/* Preload the self-hosted Figtree (see src/app/fonts.css) so it is
+          ready before first paint. React 19 hoists this to <head>. */}
       <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
+        rel="preload"
+        href="/fonts/figtree.woff2"
+        as="font"
+        type="font/woff2"
         crossOrigin="anonymous"
       />
       <RootProviders>

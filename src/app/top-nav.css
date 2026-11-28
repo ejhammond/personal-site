@@ -1,0 +1,26 @@
+/*
+ * TopNav first-paint fix (below the mobile breakpoint).
+ *
+ * AppShell decides mobile vs desktop nav from a client-side media query
+ * (neutral theme: width < 768px), so the server always renders the desktop
+ * TopNav. On a phone that bar wraps to two rows — nav links under the
+ * heading — and once hydration flips it to the mobile bar (one row +
+ * hamburger), the whole page shifts up by the height of the wrapped row
+ * (~72px; measured CLS 0.073).
+ *
+ * Below the same breakpoint, hide the bar's start-content (the nav links)
+ * from first paint. The links live in the mobile drawer once AppShell
+ * takes over, and the bar's single-row height is identical in both modes
+ * (same padding, same 48px logo), so nothing moves when the hamburger
+ * appears. Pages stay statically rendered — no per-request server work.
+ *
+ * The selector mirrors TopNav's DOM: the <nav> landmark's first section
+ * holds the heading first and the start content second. If a future
+ * Astryx version restructures TopNav, this rule simply stops matching
+ * and the old flash returns — nothing breaks.
+ */
+@media (width < 768px) {
+  nav[aria-label='Top navigation'] > div:first-child > div:nth-child(2) {
+    display: none;
+  }
+}
