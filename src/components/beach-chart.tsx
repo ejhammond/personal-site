@@ -120,7 +120,7 @@ const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
   aruba: {
     title: 'Boston–Aruba passengers, 2000–2025: the dip, the scare, the comeback',
     ariaLabel:
-      'Line chart of Boston to Aruba passengers from 2000 to 2025, annotated with the 2000 charter-era peak, the 2005 Holloway disappearance, JetBlue starting nonstops in 2007, Delta joining in 2018, and the 2025 all-time high.',
+      'Line chart of Boston to Aruba passengers from 2000 to 2025, annotated with the 2000 charter-era peak, the 2005 Holloway disappearance, JetBlue starting nonstops in 2007, Delta joining in 2018, the 2020 COVID dip, and the 2025 all-time high.',
     yMax: 400_000,
     yTicks: [0, 100_000, 200_000, 300_000, 400_000],
     series: [{ data: ARUBA, color: ORANGE }],
@@ -151,6 +151,13 @@ const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
         lines: ['2018: Delta joins'],
         dx: -30,
         dy: -54,
+        anchor: 'middle',
+      },
+      {
+        year: 2020,
+        lines: ['2020: COVID'],
+        dx: 0,
+        dy: 30,
         anchor: 'middle',
       },
       {
