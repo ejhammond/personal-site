@@ -120,6 +120,8 @@ type Series = Readonly<{
   data: readonly number[];
   color: string;
   endLabel?: string;
+  /** Vertical offset of the end label from its endpoint. Default -13 (above). */
+  endLabelDy?: number;
 }>;
 
 type ChartSpec = Readonly<{
@@ -299,8 +301,18 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
     yTicks: [0, 150, 300, 450],
     tickFormat: 'usd',
     series: [
-      { data: FARE_FL, color: BLUE, endLabel: 'Florida (6 airports)  $185' },
-      { data: FARE_SJU, color: TEAL, endLabel: 'San Juan  $214' },
+      {
+        data: FARE_FL,
+        color: BLUE,
+        endLabel: 'Florida (6 airports)  $185',
+        endLabelDy: 28,
+      },
+      {
+        data: FARE_SJU,
+        color: TEAL,
+        endLabel: 'San Juan  $214',
+        endLabelDy: -46,
+      },
     ],
     annotations: [
       {
@@ -443,7 +455,7 @@ export function BeachChart({
             {s.endLabel != null && (
               <text
                 x={x(2025)}
-                y={y(s.data[25]) - 13}
+                y={y(s.data[25]) + (s.endLabelDy ?? -13)}
                 textAnchor="end"
                 fontSize={15.5}
                 fontWeight={700}
