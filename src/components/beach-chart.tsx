@@ -9,8 +9,10 @@
  * directions, calendar years 2000-2025 (see the article for the story).
  * One correction: Aruba 2000 is 142,411 here, not the 275,998 in the
  * published T-100 — the dominant charter carrier's 2000 filing duplicates
- * one month four times (see the article's data note). The Caribbean
- * aggregate's 2000 value is reduced by the same 133,587.
+ * one month four times (identical passengers/seats/departures for
+ * May-August; the de-duplicated total also reconciles with Aruba
+ * airport's recorded 2000 traffic). The Caribbean aggregate's 2000 value
+ * is reduced by the same 133,587.
  */
 
 const YEARS = [
