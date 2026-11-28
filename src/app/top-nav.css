@@ -24,3 +24,30 @@
     display: none;
   }
 }
+
+/*
+ * Same story at the other end of the bar. The server renders the end
+ * section with only the account link; at hydration TopNav appends the
+ * MobileNavToggle after it — a 40px ghost icon button, no gap. The
+ * section is right-anchored, so the account link slides 40px left when
+ * the toggle lands (measured at a 412px viewport: x 378 → 338).
+ *
+ * Reserve the toggle's footprint from first paint with a 40px spacer
+ * as the section's last item, and remove the spacer once the real
+ * toggle exists (it is the end section's button child whose label
+ * names navigation — "Open navigation" / "Close navigation"). If a
+ * future Astryx version renames the toggle, the spacer simply stays
+ * and the bar renders 40px wider on mobile — nothing breaks.
+ */
+@media (width < 768px) {
+  nav[aria-label='Top navigation'] > div:last-child::after {
+    content: '';
+    width: 40px;
+    flex: none;
+  }
+
+  nav[aria-label='Top navigation']
+    > div:last-child:has(> button[aria-label*='navigation' i])::after {
+    display: none;
+  }
+}
