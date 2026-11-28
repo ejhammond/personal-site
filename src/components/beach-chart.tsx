@@ -1,0 +1,352 @@
+/**
+ * Themeable line charts for the "great beach shift" article, drawn as inline
+ * SVG instead of PNG images so they follow the reader's color mode: the
+ * background is transparent, and all text, axes and gridlines use
+ * currentColor (the article's themed text color). Only the data lines carry
+ * fixed accent colors, chosen to read on both light and dark backgrounds.
+ *
+ * Data: BTS T-100 segment passengers, nonstop to/from Boston Logan, both
+ * directions, calendar years 2000-2025 (see the article for the story).
+ */
+
+const YEARS = [
+  2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011,
+  2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
+  2024, 2025,
+];
+
+const FLORIDA = [
+  2858849, 2528806, 2188594, 2308349, 3442445, 3798460, 3408467, 3201251,
+  3234016, 2880500, 2968257, 3300962, 3230165, 3283775, 3122443, 3237628,
+  3461795, 3896060, 4390889, 4690981, 2237199, 4367682, 5006969, 5297146,
+  5442282, 5390523,
+];
+
+const CARIBBEAN = [
+  895609, 575511, 541322, 563966, 677460, 654023, 581859, 646593, 608248,
+  556177, 644951, 558507, 546729, 588962, 591695, 610697, 659248, 698986,
+  710523, 866330, 459522, 844007, 1144153, 1432029, 1597606, 1660371,
+];
+
+const ARUBA = [
+  275998, 85389, 99738, 78511, 110026, 123079, 103306, 94922, 98895, 113910,
+  105182, 102495, 101839, 106972, 104725, 107224, 121261, 151514, 174655,
+  220886, 73840, 168129, 232173, 293552, 325026, 343062,
+];
+
+const SAN_JUAN = [
+  447653, 400461, 330755, 343777, 391620, 394744, 363165, 405533, 382092,
+  282299, 339432, 278695, 257894, 290706, 277449, 289781, 301323, 275642,
+  229836, 298178, 221563, 380369, 460064, 555702, 635125, 577845,
+];
+
+const W = 760;
+const H = 440;
+const M = { top: 46, right: 20, bottom: 34, left: 64 };
+const PLOT_W = W - M.left - M.right;
+const PLOT_H = H - M.top - M.bottom;
+
+const BLUE = '#5b84b8';
+const ORANGE = '#e07b24';
+const TEAL = '#2e9e86';
+
+function fmtTick(v: number): string {
+  if (v === 0) return '0';
+  if (v < 1_000_000) return `${Math.round(v / 1000)}K`;
+  return `${(v / 1_000_000).toFixed(2)}M`;
+}
+
+type Annotation = Readonly<{
+  year: number;
+  lines: readonly string[];
+  /** Label anchor point, in SVG units relative to the data point. */
+  dx: number;
+  dy: number;
+  anchor: 'start' | 'middle' | 'end';
+  color?: string;
+}>;
+
+type Series = Readonly<{
+  data: readonly number[];
+  color: string;
+  endLabel?: string;
+}>;
+
+type ChartSpec = Readonly<{
+  title: string;
+  ariaLabel: string;
+  yMax: number;
+  yTicks: readonly number[];
+  series: readonly Series[];
+  annotations: readonly Annotation[];
+  notes: readonly Annotation[];
+}>;
+
+const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
+  florida: {
+    title: 'Passengers from Boston Logan: Florida vs. the Caribbean & Mexico',
+    ariaLabel:
+      'Line chart of passengers from Boston Logan to six Florida airports versus five Caribbean and Mexico destinations, 2000 to 2025. Florida peaks and flattens while the Caribbean keeps climbing.',
+    yMax: 6_400_000,
+    yTicks: [0, 1_600_000, 3_200_000, 4_800_000, 6_400_000],
+    series: [
+      { data: FLORIDA, color: BLUE, endLabel: 'Florida (6 airports)  5,390,523' },
+      {
+        data: CARIBBEAN,
+        color: ORANGE,
+        endLabel: 'Caribbean + Mexico (5)  1,660,371',
+      },
+    ],
+    annotations: [],
+    notes: [
+      {
+        year: 2021,
+        lines: ['Florida peaks', 'and flattens'],
+        dx: -6,
+        dy: -88,
+        anchor: 'middle',
+        color: BLUE,
+      },
+      {
+        year: 2025,
+        lines: ['Caribbean keeps', 'climbing'],
+        dx: -4,
+        dy: 52,
+        anchor: 'end',
+        color: ORANGE,
+      },
+    ],
+  },
+  aruba: {
+    title: 'Boston–Aruba passengers, 2000–2025: the dip, the scare, the comeback',
+    ariaLabel:
+      'Line chart of Boston to Aruba passengers from 2000 to 2025, annotated with the 2000 charter-era peak, the 2005 Holloway disappearance, JetBlue starting nonstops in 2007, Delta joining in 2018, and the 2025 all-time high.',
+    yMax: 400_000,
+    yTicks: [0, 100_000, 200_000, 300_000, 400_000],
+    series: [{ data: ARUBA, color: ORANGE }],
+    annotations: [
+      {
+        year: 2000,
+        lines: ['2000: charter-era peak'],
+        dx: 10,
+        dy: -14,
+        anchor: 'start',
+      },
+      {
+        year: 2005,
+        lines: ['2005: the Holloway', 'disappearance'],
+        dx: 0,
+        dy: -48,
+        anchor: 'middle',
+      },
+      {
+        year: 2007,
+        lines: ['2007: JetBlue starts', 'Boston–Aruba nonstops'],
+        dx: 0,
+        dy: 34,
+        anchor: 'middle',
+      },
+      {
+        year: 2018,
+        lines: ['2018: Delta joins'],
+        dx: -30,
+        dy: -54,
+        anchor: 'middle',
+      },
+      {
+        year: 2025,
+        lines: ['2025: all-time high'],
+        dx: -4,
+        dy: -16,
+        anchor: 'end',
+      },
+    ],
+    notes: [],
+  },
+  'san-juan': {
+    title: 'Boston–San Juan passengers, 2000–2025: knocked down by Maria, back bigger',
+    ariaLabel:
+      'Line chart of Boston to San Juan passengers from 2000 to 2025, annotated with Hurricane Maria in 2017, the 2018 trough, and the 2024 all-time high.',
+    yMax: 750_000,
+    yTicks: [0, 250_000, 500_000, 750_000],
+    series: [{ data: SAN_JUAN, color: TEAL }],
+    annotations: [
+      {
+        year: 2017,
+        lines: ['2017: Hurricane Maria'],
+        dx: 0,
+        dy: 46,
+        anchor: 'middle',
+      },
+      {
+        year: 2018,
+        lines: ['2018: the trough'],
+        dx: 24,
+        dy: -42,
+        anchor: 'middle',
+      },
+      {
+        year: 2024,
+        lines: ['2024: all-time high'],
+        dx: -4,
+        dy: -16,
+        anchor: 'end',
+      },
+    ],
+    notes: [],
+  },
+};
+
+export function BeachChart({
+  kind,
+}: Readonly<{ kind: 'florida' | 'aruba' | 'san-juan' }>) {
+  const spec = CHARTS[kind];
+  const x = (year: number) =>
+    M.left + ((year - 2000) / 25) * PLOT_W;
+  const y = (v: number) => M.top + PLOT_H * (1 - v / spec.yMax);
+  const point = (data: readonly number[], year: number) =>
+    ({ px: x(year), py: y(data[year - 2000]) });
+
+  const renderLabel = (
+    a: Annotation,
+    data: readonly number[],
+    key: string,
+    bold: boolean,
+  ) => {
+    const { px, py } = point(data, a.year);
+    const lx = px + a.dx;
+    const ly = py + a.dy;
+    const lineHeight = 19;
+    const firstBaseline = ly - ((a.lines.length - 1) * lineHeight) / 2 + 5;
+    // Leader line from the data point to the edge of the label block.
+    const leaderEndY =
+      a.dy < 0 ? firstBaseline + (a.lines.length - 1) * lineHeight + 6 : firstBaseline - 16;
+    return (
+      <g key={key}>
+        <line
+          x1={px}
+          y1={py}
+          x2={lx}
+          y2={leaderEndY}
+          stroke="currentColor"
+          strokeOpacity={0.35}
+          strokeWidth={1}
+        />
+        {a.lines.map((line, i) => (
+          <text
+            key={i}
+            x={lx}
+            y={firstBaseline + i * lineHeight}
+            textAnchor={a.anchor}
+            fontSize={15.5}
+            fontWeight={bold ? 600 : 400}
+            fill={a.color ?? 'currentColor'}
+          >
+            {line}
+          </text>
+        ))}
+      </g>
+    );
+  };
+
+  return (
+    <figure style={{ margin: '1.5em 0' }}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        width="100%"
+        role="img"
+        aria-label={spec.ariaLabel}
+        style={{ display: 'block', fontFamily: 'inherit' }}
+      >
+        <title>{spec.title}</title>
+        <text x={0} y={22} fontSize={18.5} fontWeight={700} fill="currentColor">
+          {spec.title}
+        </text>
+        {spec.yTicks.map((t) => (
+          <g key={t}>
+            <line
+              x1={M.left}
+              x2={W - M.right}
+              y1={y(t)}
+              y2={y(t)}
+              stroke="currentColor"
+              strokeOpacity={t === 0 ? 0.4 : 0.14}
+              strokeWidth={1}
+            />
+            <text
+              x={M.left - 9}
+              y={y(t) + 5}
+              textAnchor="end"
+              fontSize={14.5}
+              fill="currentColor"
+              fillOpacity={0.7}
+            >
+              {fmtTick(t)}
+            </text>
+          </g>
+        ))}
+        {[2000, 2005, 2010, 2015, 2020, 2025].map((yr) => (
+          <text
+            key={yr}
+            x={x(yr)}
+            y={H - 8}
+            textAnchor={yr === 2000 ? 'start' : yr === 2025 ? 'end' : 'middle'}
+            fontSize={14.5}
+            fill="currentColor"
+            fillOpacity={0.7}
+          >
+            {yr}
+          </text>
+        ))}
+        {spec.series.map((s, si) => (
+          <g key={si}>
+            <polyline
+              points={s.data
+                .map((v, i) => `${x(YEARS[i]).toFixed(1)},${y(v).toFixed(1)}`)
+                .join(' ')}
+              fill="none"
+              stroke={s.color}
+              strokeWidth={2.6}
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+            {s.data.map((v, i) => (
+              <circle key={i} cx={x(YEARS[i])} cy={y(v)} r={3} fill={s.color} />
+            ))}
+            {s.endLabel != null && (
+              <text
+                x={x(2025)}
+                y={y(s.data[25]) - 13}
+                textAnchor="end"
+                fontSize={15.5}
+                fontWeight={700}
+                fill={s.color}
+              >
+                {s.endLabel}
+              </text>
+            )}
+          </g>
+        ))}
+        {spec.annotations.map((a, i) =>
+          renderLabel(a, spec.series[0].data, `a${i}`, false),
+        )}
+        {spec.notes.map((a, i) => (
+          <g key={`n${i}`}>
+            {a.lines.map((line, li) => (
+              <text
+                key={li}
+                x={x(a.year) + a.dx}
+                y={y(spec.series[a.color === BLUE ? 0 : 1].data[a.year - 2000]) + a.dy + li * 19}
+                textAnchor={a.anchor}
+                fontSize={15}
+                fill={a.color}
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        ))}
+      </svg>
+    </figure>
+  );
+}

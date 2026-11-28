@@ -4,6 +4,7 @@ import { Link } from '@astryxdesign/core/Link';
 import { ColorModeSwitch } from '@/components/color-mode-switch';
 import { ColorModeImage } from '@/components/color-mode-image';
 import { MdxCounter } from '@/components/mdx-counter';
+import { BeachChart } from '@/components/beach-chart';
 import { MdxPre } from '@/components/mdx-pre';
 
 // This file is required to use MDX in `app` directory.
@@ -16,6 +17,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     // eslint-disable-next-line jsx-a11y/alt-text
     Image: (props) => <Image {...props} />,
     Counter: () => <MdxCounter />,
+    BeachChart,
     pre: MdxPre,
     ColorModeSwitch, // not used yet
     ColorModeImage,
