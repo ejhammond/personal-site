@@ -1,0 +1,22 @@
+/**
+ * AppShell height override.
+ *
+ * Astryx sizes the shell with height: 100dvh. dvh tracks the dynamic
+ * viewport on mobile browsers, and Brave/Chrome on Android settle their
+ * toolbars during the first moments after navigation — so the shell
+ * starts short and then stretches, which reads as the page footer
+ * snapping down on load (seen on the home page, where the footer is
+ * pinned to the bottom of the shell).
+ *
+ * 100svh is the stable small-viewport height: it does not change as
+ * browser chrome shows or hides, so the shell is full height from the
+ * first frame. Trade-off: if the browser chrome ever hides mid-scroll,
+ * a strip of page background can show below the shell until it returns.
+ *
+ * The !important is needed to beat the library's StyleX rule, which
+ * carries quadruple :not(#\#) specificity bumps.
+ */
+.astryx-app-shell {
+  height: 100vh !important;
+  height: 100svh !important;
+}

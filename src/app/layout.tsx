@@ -2,6 +2,7 @@ import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import './fonts.css';
 import './top-nav.css';
+import './app-shell.css';
 import { Theme } from '@astryxdesign/core/theme';
 import { themes, defaultThemeSlug } from '@/astryx-themes';
 import { AppShell } from '@astryxdesign/core/AppShell';
