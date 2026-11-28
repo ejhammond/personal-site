@@ -100,10 +100,10 @@ const CHARTS: Record<'florida' | 'aruba' | 'san-juan', ChartSpec> = {
     annotations: [],
     notes: [
       {
-        year: 2021,
+        year: 2010,
         lines: ['Florida peaks', 'and flattens'],
-        dx: -6,
-        dy: -88,
+        dx: 0,
+        dy: 42,
         anchor: 'middle',
         color: BLUE,
       },
