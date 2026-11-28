@@ -122,6 +122,9 @@ type Series = Readonly<{
   endLabel?: string;
   /** Vertical offset of the end label from its endpoint. Default -13 (above). */
   endLabelDy?: number;
+  /** Name label placed above the series' first point (year 2000). Use when
+   *  the end label has no clear space near the endpoint. */
+  startLabel?: string;
 }>;
 
 type ChartSpec = Readonly<{
@@ -304,7 +307,8 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
       {
         data: FARE_FL,
         color: BLUE,
-        endLabel: 'Florida (6 airports)  $185',
+        startLabel: 'Florida',
+        endLabel: '$185',
         endLabelDy: 28,
       },
       {
@@ -462,6 +466,18 @@ export function BeachChart({
                 fill={s.color}
               >
                 {s.endLabel}
+              </text>
+            )}
+            {s.startLabel != null && (
+              <text
+                x={x(2000) + 8}
+                y={y(s.data[0]) - 13}
+                textAnchor="start"
+                fontSize={15.5}
+                fontWeight={700}
+                fill={s.color}
+              >
+                {s.startLabel}
               </text>
             )}
           </g>
