@@ -51,6 +51,24 @@ const SAN_JUAN = [
   229836, 298178, 221563, 380369, 460064, 555702, 635125, 577845,
 ];
 
+/** Total passengers to all eleven Caribbean destinations (Aruba 2000
+ *  corrected, as above). The 'traffic' chart: flat 2005–2018 because
+ *  San Juan's decline offsets the other ten markets' growth. */
+const TRAFFIC = [
+  974740, 836811, 758359, 791648, 919453, 828721, 796340, 850152, 810093,
+  778369, 866138, 753865, 749469, 794577, 802376, 823494, 883134, 959484,
+  950423, 1153512, 562557, 962416, 1336935, 1672349, 1877999, 1967697,
+];
+
+/** The same total excluding San Juan. The 'traffic-ex-sju' chart: a flat
+ *  ~430–445K plateau through 2008, then growth almost every year from
+ *  2009 — the run San Juan's fall was hiding. */
+const TRAFFIC_EX_SJU = [
+  527087, 436350, 427604, 447871, 527833, 433977, 433175, 444619, 428001,
+  496070, 526706, 475170, 491575, 503871, 524927, 533713, 581811, 683842,
+  720587, 855334, 340994, 582047, 876871, 1116647, 1242874, 1389852,
+];
+
 /** Caribbean share (%) of all Boston beach traffic (23 destinations). */
 const CB_SHARE = [
   19.5, 16.7, 18.0, 17.8, 15.2, 13.7, 13.1, 14.9, 14.1, 14.3, 16.0, 12.9,
@@ -172,7 +190,7 @@ type ChartSpec = Readonly<{
   labelColumn?: boolean;
 }>;
 
-type LineKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares';
+type LineKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares' | 'traffic' | 'traffic-ex-sju';
 type ChartKind = LineKind | 'composition' | 'growth';
 
 const CHARTS: Record<LineKind, ChartSpec> = {
@@ -324,6 +342,79 @@ const CHARTS: Record<LineKind, ChartSpec> = {
       {
         year: 2025,
         lines: ['2025: 18.6%'],
+        dx: -4,
+        dy: -16,
+        anchor: 'end',
+      },
+    ],
+    notes: [],
+  },
+  traffic: {
+    title: 'Boston–Caribbean passengers, all 11 destinations',
+    ariaLabel:
+      'Line chart of total passengers from Boston to all eleven Caribbean destinations, 2000 to 2025. The total barely moves from 2005 to 2018, staying between about 750,000 and 960,000 a year, then climbs steeply to 1,967,697 in 2025.',
+    yMax: 2_000_000,
+    yTicks: [0, 500_000, 1_000_000, 1_500_000, 2_000_000],
+    tickFormat: 'pax',
+    series: [{ data: TRAFFIC, color: ORANGE }],
+    annotations: [
+      {
+        year: 2005,
+        lines: ['2005: 829K'],
+        dx: 0,
+        dy: 38,
+        anchor: 'middle',
+      },
+      {
+        year: 2018,
+        lines: ['2018: still just 950K'],
+        dx: 0,
+        dy: -42,
+        anchor: 'middle',
+      },
+      {
+        year: 2025,
+        lines: ['2025: all-time high'],
+        dx: -4,
+        dy: -16,
+        anchor: 'end',
+      },
+    ],
+    notes: [],
+  },
+  'traffic-ex-sju': {
+    title: 'Boston–Caribbean passengers, excluding San Juan',
+    ariaLabel:
+      'Line chart of passengers from Boston to ten Caribbean destinations excluding San Juan, 2000 to 2025. Traffic is flat at roughly 430,000 to 445,000 a year through 2008, then climbs almost every year from 2009, reaching 720,587 in 2018 and 1,389,852 in 2025.',
+    yMax: 1_500_000,
+    yTicks: [0, 500_000, 1_000_000, 1_500_000],
+    tickFormat: 'pax',
+    series: [{ data: TRAFFIC_EX_SJU, color: ORANGE }],
+    annotations: [
+      {
+        year: 2005,
+        lines: ['2005: 434K'],
+        dx: 0,
+        dy: 38,
+        anchor: 'middle',
+      },
+      {
+        year: 2009,
+        lines: ['2009: the climb starts'],
+        dx: 0,
+        dy: -40,
+        anchor: 'middle',
+      },
+      {
+        year: 2018,
+        lines: ['2018: 721K'],
+        dx: -6,
+        dy: 36,
+        anchor: 'end',
+      },
+      {
+        year: 2025,
+        lines: ['2025: 1,389,852'],
         dx: -4,
         dy: -16,
         anchor: 'end',
