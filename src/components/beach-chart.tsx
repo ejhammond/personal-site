@@ -264,7 +264,7 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
     notes: [],
   },
   share: {
-    title: "The Caribbean's share of Boston's beach traffic, 2000–2025",
+    title: "The Caribbean's share of Boston's combined Florida + Caribbean traffic, 2000–2025",
     ariaLabel:
       'Line chart of the Caribbean and Mexico share of combined Boston Logan traffic to Florida and the Caribbean, 2000 to 2025. The share falls from 21 percent in 2000 to a low of 13.9 percent in 2018, then climbs to 23.5 percent in 2025.',
     yMax: 100,
