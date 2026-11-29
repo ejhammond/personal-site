@@ -377,16 +377,22 @@ const CHARTS: Record<LineKind, ChartSpec> = {
 
 function CompositionChart() {
   const title = "Where Boston's Caribbean traffic goes, 2025";
+  const top5 = CARIBBEAN_DESTS.slice(0, 5);
+  const othersPax = CARIBBEAN_DESTS.slice(5).reduce((a, d) => a + d.pax2025, 0);
+  const entries = [
+    ...top5,
+    { name: 'Six other destinations', color: GRAY, pax2018: 0, pax2025: othersPax },
+  ];
   const x0 = 64;
   const barW = 676;
   let acc = 0;
-  const segments = CARIBBEAN_DESTS.map((d) => {
+  const segments = entries.map((d) => {
     const w = (d.pax2025 / CARIBBEAN_TOTAL_2025) * barW;
     const seg = { ...d, x: x0 + acc, w };
     acc += w;
     return seg;
   });
-  const legendRow = (d: (typeof CARIBBEAN_DESTS)[number], x: number, y: number) => (
+  const legendRow = (d: (typeof entries)[number], x: number, y: number) => (
     <g key={d.name}>
       <rect x={x} y={y - 12} width={15} height={15} fill={d.color} rx={3} />
       <text x={x + 24} y={y} fontSize={15.5} fill="currentColor">
@@ -402,7 +408,7 @@ function CompositionChart() {
   return (
     <figure style={{ margin: '1.5em 0' }}>
       <svg
-        viewBox="0 0 760 330"
+        viewBox="0 0 760 265"
         width="100%"
         role="img"
         aria-label="Stacked bar of all 1,967,697 passengers from Boston to Caribbean destinations in 2025. San Juan takes 29 percent, Aruba 17, Cancun 14, Punta Cana 12 and Santo Domingo 11; the other six destinations share the remaining 16 percent."
@@ -426,8 +432,8 @@ function CompositionChart() {
           All Caribbean destinations from Boston —{' '}
           {CARIBBEAN_TOTAL_2025.toLocaleString('en-US')} passengers in 2025
         </text>
-        {CARIBBEAN_DESTS.slice(0, 6).map((d, i) => legendRow(d, 64, 176 + i * 27))}
-        {CARIBBEAN_DESTS.slice(6).map((d, i) => legendRow(d, 404, 176 + i * 27))}
+        {entries.slice(0, 3).map((d, i) => legendRow(d, 64, 176 + i * 27))}
+        {entries.slice(3).map((d, i) => legendRow(d, 404, 176 + i * 27))}
       </svg>
     </figure>
   );
@@ -435,9 +441,16 @@ function CompositionChart() {
 
 function GrowthChart() {
   const title = 'Growth since 2018, by destination';
-  const rows = CARIBBEAN_DESTS.filter((d) => d.pax2018 > 100)
+  const florida = {
+    name: 'Florida (6 airports)',
+    color: BLUE,
+    pax2018: 4390889,
+    pax2025: 5390523,
+  };
+  const caribbean = CARIBBEAN_DESTS.filter((d) => d.pax2018 > 100)
     .slice()
     .sort((a, b) => b.pax2025 / b.pax2018 - a.pax2025 / a.pax2018);
+  const rows = [florida, ...caribbean];
   const x0 = 160;
   const unit = 166;
   const top = 66;
@@ -447,10 +460,10 @@ function GrowthChart() {
   return (
     <figure style={{ margin: '1.5em 0' }}>
       <svg
-        viewBox="0 0 760 460"
+        viewBox={`0 0 760 ${bottom + 44}`}
         width="100%"
         role="img"
-        aria-label="Bar chart of passenger growth from 2018 to 2025 by Caribbean destination. Punta Cana grew 3.0 times, San Juan and Cancun about 2.5 times, Aruba, Nassau and Santo Domingo about 2 times, Montego Bay and Providenciales about 1.8 times, and Bermuda shrank to about half its 2018 traffic. St. Thomas and St. Maarten had no Boston nonstop service in 2018."
+        aria-label="Bar chart of passenger growth from 2018 to 2025. Florida grew 1.2 times. Among Caribbean destinations, Punta Cana grew 3.0 times, San Juan and Cancun about 2.5 times, Aruba, Nassau and Santo Domingo about 2 times, Montego Bay and Providenciales about 1.8 times, and Bermuda shrank to about half its 2018 traffic. St. Thomas and St. Maarten had no Boston nonstop service in 2018."
         style={{ display: 'block', fontFamily: 'inherit' }}
       >
         <title>{title}</title>
@@ -494,6 +507,17 @@ function GrowthChart() {
           const y = top + i * pitch;
           return (
             <g key={d.name}>
+              {i === 1 && (
+                <line
+                  x1={0}
+                  x2={740}
+                  y1={y - 7}
+                  y2={y - 7}
+                  stroke="currentColor"
+                  strokeOpacity={0.18}
+                  strokeWidth={1}
+                />
+              )}
               <text
                 x={150}
                 y={y + 18}
@@ -517,7 +541,7 @@ function GrowthChart() {
             </g>
           );
         })}
-        <text x={0} y={446} fontSize={13.5} fill="currentColor" fillOpacity={0.7}>
+        <text x={0} y={bottom + 30} fontSize={13.5} fill="currentColor" fillOpacity={0.7}>
           St. Thomas and St. Maarten had no Boston nonstops in 2018; both are small
           today (31–35K a year).
         </text>
