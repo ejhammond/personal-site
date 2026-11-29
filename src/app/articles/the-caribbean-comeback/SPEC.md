@@ -47,7 +47,7 @@ Graders fact-check against these definitions, not their own assumptions.
 
 Standing voice and constraint rules live in `src/app/articles/STYLE.md` and apply in full. What is unique to this piece:
 
-- **Length:** one page, roughly 600 words of prose. Charts carry detail so prose doesn't have to.
+- **Length:** one page, roughly 800 words of prose. Charts carry detail so prose doesn't have to.
 
 ## 6. Grading
 
