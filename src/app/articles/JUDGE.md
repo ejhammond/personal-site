@@ -6,7 +6,7 @@ The standing grading method for every article on ayhota.com. It lives here once,
 
 - A judge receives exactly four things: **this file, STYLE.md (standing voice and constraints), the article's SPEC.md, and the article.** Nothing else — no drafting history, no author commentary, no earlier versions (pairwise excepted: both versions are provided, blind).
 - **The author of a change never grades it.** If you wrote or edited the text in front of you, hand the grading to a fresh judge.
-- Gates run first, in order (§1–§3). Signals (§4–§5) run only on versions that pass all gates.
+- Gates run first, in order (§1–§4). Signals (§5–§6) run only on versions that pass all gates.
 - Findings quote exact phrases. The report gives verdicts and evidence; it never rewrites the article. Editors and EJ act on the report.
 - New borderline items discovered while grading are proposed as additions to the spec's §7 (known soft spots); graders keep flagging §7 items until EJ rules on them.
 
@@ -28,11 +28,22 @@ List every quantity that appears more than once — across prose, charts, captio
 
 **Grammar:** a mechanical pass (grammar/spelling). Bar: zero errors.
 
-**Structure:** for each section, name the work it does for the through-line (spec §1). A section the argument doesn't use downstream is a finding. Confirm the hook/payoff defined in spec §1 is actually delivered by the end — an undelivered payoff is a failure, not a nit.
+**Structure:** for each section, name the work it does for the through-line (spec §1). A section the argument doesn't use downstream is a finding. (Whether the piece adheres to the spec — hook and payoff included — is graded in §4.)
 
-**Bar: zero mechanical errors, no orphan sections, payoff delivered.**
+**Bar: zero mechanical errors, no orphan sections.**
 
-## 4. Comprehension / summary check — signal
+## 4. Spec adherence — gate
+
+Walk the article's SPEC.md section by section and verify the writing adheres to it **directly** — not approximately, and not only where another check happens to look. Build an adherence checklist: one line per spec element, each with a verdict — **honored / violated / absent** — quoting the article for every non-honored item (or noting the absence).
+
+- **Spec §1 (intent):** every clause of the through-line is actually made by the article's argument. The lede poses the question §1 specifies and the closing delivers the payoff §1 specifies — flag it when the article answers a differently-framed question than the spec poses, even if the answer would satisfy both. The piece also matches §1's "what it is" and audience (a spec that calls for a light one-pager fails a text that reads as a technical brief).
+- **Spec §2 (intended summary):** every clause has a textual basis in the article — stated or unmistakably implied. A clause a reader could only learn from the spec itself is absent.
+- **Spec §3 (definitions):** buckets, terms, and anchors are used exactly as defined — no label doing double duty, no figure computed on a different basis than the spec's.
+- **Spec §4 (constraints) and STYLE.md:** length within the stated budget; every per-article must and must-not honored; STYLE.md's standing rules checked as a list, not by impression.
+
+**Bar: no violated and no absent elements.**
+
+## 5. Comprehension / summary check — signal
 
 Protocol, in this order:
 
@@ -43,7 +54,7 @@ Protocol, in this order:
 
 **Output: quiz score, clauses present / missing, distortions.**
 
-## 5. Pairwise comparison — signal
+## 6. Pairwise comparison — signal
 
 Two versions of the piece, labeled A and B with the assignment randomized per judgment, and no indication of which is newer. Judge against the spec's §1 (through-line, payoff), the spec's §4 (per-article constraints), and STYLE.md (standing voice): which version better lands the intended message, in the intended voice, at the intended length?
 
@@ -51,7 +62,7 @@ Run at least three independent judgments and report the split (e.g. 3–0, 2–1
 
 **Output: the split, and the deciding reasons quoted from both versions.**
 
-## 6. Open feedback — advisory, never scored
+## 7. Open feedback — advisory, never scored
 
 The checks above can only reject regressions; by themselves they make a piece *correct*, never better than correct. This phase is the forward driver.
 
@@ -63,8 +74,8 @@ The checks above can only reject regressions; by themselves they make a piece *c
 
 ## Acceptance rule
 
-A change is accepted if and only if: all three gates pass on the new version, **and** the comprehension/summary check does not regress against the incumbent, **and** pairwise prefers the new version outside the noise band. Ties keep the incumbent. Open feedback (§6) never accepts or rejects a change.
+A change is accepted if and only if: all four gates pass on the new version, **and** the comprehension/summary check does not regress against the incumbent, **and** pairwise prefers the new version outside the noise band. Ties keep the incumbent. Open feedback (§7) never accepts or rejects a change.
 
 ## Reporting
 
-One report per grading run: per-check verdicts, the claim inventory, findings with exact quotes, signal scores, and proposed §7 additions. The §6 open-feedback list is reported in its own section, clearly marked advisory. File it where the spec's process says (default: alongside the article's working notes); EJ sees the verdicts and any gate failures.
+One report per grading run: per-check verdicts, the claim inventory, the adherence checklist, findings with exact quotes, signal scores, and proposed §7 additions. The §7 open-feedback list is reported in its own section, clearly marked advisory. File it where the spec's process says (default: alongside the article's working notes); EJ sees the verdicts and any gate failures.

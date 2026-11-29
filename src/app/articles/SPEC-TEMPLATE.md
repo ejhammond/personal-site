@@ -4,7 +4,7 @@ Copy this file to `src/app/articles/<slug>/SPEC.md` when an article is commissio
 
 ## How this spec is used
 
-The spec is the grading contract for the article. Graders (human or agent) work from the spec and the article alone — intent, definitions, ground truth, and checks live in the spec, not in anyone's memory of the drafting process. Grading itself follows `JUDGE.md` in this folder: the judge receives JUDGE.md, the spec, and the article. The iteration loop: draft a change → run the gates (JUDGE.md §1–§3) → run the signals (JUDGE.md §4–§5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it. Open feedback (JUDGE.md §6) runs alongside the loop and is advisory only — it feeds the writer, never the acceptance decision.
+The spec is the grading contract for the article. Graders (human or agent) work from the spec and the article alone — intent, definitions, ground truth, and checks live in the spec, not in anyone's memory of the drafting process. Grading itself follows `JUDGE.md` in this folder: the judge receives JUDGE.md, the spec, and the article. The iteration loop: draft a change → run the gates (JUDGE.md §1–§4) → run the signals (JUDGE.md §5–§6) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it. Open feedback (JUDGE.md §7) runs alongside the loop and is advisory only — it feeds the writer, never the acceptance decision.
 
 Status: *draft / adopted (date, by whom).*
 
@@ -13,11 +13,11 @@ Status: *draft / adopted (date, by whom).*
 - **What it is:** *genre, venue, and the one-line premise.*
 - **Audience:** *who it's for, what they know, what they don't. Terms the piece relies on are explained in-line or listed here.*
 - **Through-line (one sentence):** *the single claim the whole piece serves. If it takes two sentences, the piece has two through-lines — pick one.*
-- **Hook and payoff:** *the question or promise the opening makes, and the answer the ending must deliver. An opening that isn't paid off is a defect (JUDGE.md §3).*
+- **Hook and payoff:** *the question or promise the opening makes, and the answer the ending must deliver. An opening that isn't paid off is a defect (JUDGE.md §4).*
 
 ## 2. Intended summary
 
-*The two sentences a cold reader's summary should amount to. The summary check (JUDGE.md §4) grades against this text, so write it as the message you want received — not as a teaser.*
+*The two sentences a cold reader's summary should amount to. The summary check (JUDGE.md §5) grades against this text, so write it as the message you want received — not as a teaser.*
 
 > *Sentence one: the finding. Sentence two: why it's true / why it matters.*
 
@@ -39,7 +39,7 @@ Standing voice and constraint rules live in `STYLE.md` in this folder (claim dis
 
 ## 5. Grading
 
-Grading follows `JUDGE.md` in this folder — the judge receives JUDGE.md, this spec, and the article, and runs its five checks (fact/claim checking, internal consistency, and grammar/structure as gates; comprehension/summary and pairwise comparison as signals). The grading method is **not** copied into the spec; this spec's job is to supply the inputs those checks need: §1 intent, §2 intended summary, §3 ground truth, §4 constraints, §6 quiz.
+Grading follows `JUDGE.md` in this folder — the judge receives JUDGE.md, this spec, and the article, and runs its six checks (fact/claim checking, internal consistency, grammar/structure, and spec adherence as gates; comprehension/summary and pairwise comparison as signals). The grading method is **not** copied into the spec; this spec's job is to supply the inputs those checks need: §1 intent, §2 intended summary, §3 ground truth, §4 constraints, §6 quiz.
 
 *Per-article grading notes (extra checks, different bars): none by default — add only genuine exceptions, and say why.*
 

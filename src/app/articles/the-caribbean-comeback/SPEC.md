@@ -1,6 +1,6 @@
 # Spec — "The Caribbean Comeback"
 
-The grading contract for this article. Graders (human or agent) work from this document and the article alone: intent, definitions, ground truth, and the checks live here, not in anyone's memory of the drafting process. The iteration loop: draft a change → run the gates (JUDGE.md §1–§3) → run the signals (JUDGE.md §4–§5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it. Open feedback (JUDGE.md §6) runs alongside the loop and is advisory only — it feeds the writer, never the acceptance decision.
+The grading contract for this article. Graders (human or agent) work from this document and the article alone: intent, definitions, ground truth, and the checks live here, not in anyone's memory of the drafting process. The iteration loop: draft a change → run the gates (JUDGE.md §1–§4) → run the signals (JUDGE.md §5–§6) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it. Open feedback (JUDGE.md §7) runs alongside the loop and is advisory only — it feeds the writer, never the acceptance decision.
 
 Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format follows `src/app/articles/SPEC-TEMPLATE.md`.
 
@@ -13,7 +13,7 @@ Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format
 
 ## 2. Intended summary
 
-What a cold reader's two-sentence summary should amount to. The summary check (JUDGE.md §4) grades against this text.
+What a cold reader's two-sentence summary should amount to. The summary check (JUDGE.md §5) grades against this text.
 
 > Boston's beach traffic is shifting from Florida to the Caribbean: Florida's share of Logan's beach traffic fell from 69% to 60.5% between 2018 and 2025 while the Caribbean's rose from 11% to 18.6%. It's a revival, not a new trend — the Caribbean held a fifth of the market in 2000, lost it when the travel-agency charter model collapsed after 9/11, and won it back as scheduled airlines rebuilt the routes from 2009; San Juan is the exception, booming after it was dropped by American Airlines and picked up later by others.
 
@@ -38,7 +38,7 @@ Standing voice and constraint rules live in `src/app/articles/STYLE.md` and appl
 
 ## 5. Grading
 
-Grading follows `src/app/articles/JUDGE.md` — the judge receives JUDGE.md, this spec, and the article, and runs its five checks (fact/claim checking, internal consistency, and grammar/structure as gates; comprehension/summary and pairwise comparison as signals). This spec supplies the inputs those checks need: §1 intent, §2 intended summary, §3 ground truth, §4 constraints, §6 quiz. No per-article exceptions. Soft spots from grading runs live in §7.
+Grading follows `src/app/articles/JUDGE.md` — the judge receives JUDGE.md, this spec, and the article, and runs its six checks (fact/claim checking, internal consistency, grammar/structure, and spec adherence as gates; comprehension/summary and pairwise comparison as signals). This spec supplies the inputs those checks need: §1 intent, §2 intended summary, §3 ground truth, §4 constraints, §6 quiz. No per-article exceptions. Soft spots from grading runs live in §7.
 
 ## 6. Comprehension questions and answers
 
