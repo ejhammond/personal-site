@@ -16,10 +16,9 @@
  *
  * The 'share' chart derives the Caribbean's percentage of all Boston
  * beach traffic (23 warm-weather destinations) from the same T-100
- * series. The 'destinations' chart plots the five big Caribbean
- * markets in absolute passengers over 2018–2025, with the three
- * next-largest markets (Bermuda, Nassau, Montego Bay) shown
- * individually, from the same series. The
+ * series. The 'composition' and 'growth' charts are bar views of the
+ * same data: every Caribbean destination's 2025 share of the traffic,
+ * and its 2025-vs-2018 growth multiple. The
  * 'fares' chart is a different source: BTS DB1B (10% ticket sample),
  * average Q1 nonstop one-way fare, both directions pooled, converted to
  * 2025 dollars with CPI-U. San Juan is the only Caribbean destination in
@@ -59,16 +58,25 @@ const CB_SHARE = [
   18.4, 18.6,
 ];
 
-/** The five big Caribbean markets, passengers 2018–2025, plus the three
- *  next-largest (Bermuda, Nassau, Montego Bay) plotted individually. */
-const DEST_SJU = [229836, 298178, 221563, 380369, 460064, 555702, 635125, 577845];
-const DEST_AUA = [174655, 220886, 73840, 168129, 232173, 293552, 325026, 343062];
-const DEST_CUN = [114284, 110660, 63217, 105100, 207979, 247193, 263712, 283104];
-const DEST_PUJ = [76449, 80835, 15461, 20636, 95490, 145011, 176040, 232093];
-const DEST_SDQ = [115299, 155771, 85441, 169773, 148447, 190571, 197703, 224267];
-const DEST_BDA = [146599, 143565, 22441, 33473, 45855, 48174, 60950, 68863];
-const DEST_NAS = [34919, 55190, 35149, 7228, 33247, 67952, 70208, 68449];
-const DEST_MBJ = [35981, 37954, 13695, 21885, 34632, 58476, 57568, 64997];
+/** Every Caribbean destination from Boston, with 2018 and 2025
+ *  passengers. Drives the 'composition' stacked bar (2025 shares) and
+ *  the 'growth' bar chart (2025 vs 2018 multiples). Colors match the
+ *  destinations' line colors elsewhere in the article. */
+const CARIBBEAN_DESTS = [
+  { name: 'San Juan', color: TEAL, pax2018: 229836, pax2025: 577845 },
+  { name: 'Aruba', color: ORANGE, pax2018: 174655, pax2025: 343062 },
+  { name: 'Cancún', color: BLUE, pax2018: 114284, pax2025: 283104 },
+  { name: 'Punta Cana', color: PURPLE, pax2018: 76449, pax2025: 232093 },
+  { name: 'Santo Domingo', color: GOLD, pax2018: 115299, pax2025: 224267 },
+  { name: 'Bermuda', color: GRAY, pax2018: 146599, pax2025: 68863 },
+  { name: 'Nassau', color: SAGE, pax2018: 34919, pax2025: 68449 },
+  { name: 'Montego Bay', color: BRICK, pax2018: 35981, pax2025: 64997 },
+  { name: 'Providenciales', color: '#6390a8', pax2018: 22399, pax2025: 39346 },
+  { name: 'St. Thomas', color: '#9c7b54', pax2018: 0, pax2025: 35079 },
+  { name: 'St. Maarten', color: '#707a9e', pax2018: 2, pax2025: 30592 },
+] as const;
+
+const CARIBBEAN_TOTAL_2025 = CARIBBEAN_DESTS.reduce((a, d) => a + d.pax2025, 0);
 
 /** Average Q1 nonstop one-way fares in 2025 dollars (BTS DB1B). */const FARE_FL = [
   284, 259, 256, 263, 234, 202, 216, 239, 254, 241, 247, 244, 269, 254, 273,
@@ -164,9 +172,10 @@ type ChartSpec = Readonly<{
   labelColumn?: boolean;
 }>;
 
-type ChartKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares' | 'destinations';
+type LineKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares';
+type ChartKind = LineKind | 'composition' | 'growth';
 
-const CHARTS: Record<ChartKind, ChartSpec> = {
+const CHARTS: Record<LineKind, ChartSpec> = {
   florida: {
     title: 'Passengers from Boston Logan: Florida vs. the Caribbean & Mexico',
     ariaLabel:
@@ -322,30 +331,6 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
     ],
     notes: [],
   },
-  destinations: {
-    title: "Boston's Caribbean traffic since 2018: five markets pulled away",
-    ariaLabel:
-      'Line chart of passengers from Boston to Caribbean destinations, 2018 to 2025. San Juan is the largest market, reaching 578 thousand in 2025 after a 635 thousand peak in 2024; Aruba reaches 343 thousand, Cancun 283 thousand, Punta Cana 232 thousand and Santo Domingo 224 thousand. The next-largest markets are far behind: Bermuda fell from 147 thousand in 2018 to 69 thousand, while Nassau and Montego Bay sit at about 68 and 65 thousand.',
-    yMax: 700_000,
-    yTicks: [0, 200_000, 400_000, 600_000],
-    tickFormat: 'pax',
-    startYear: 2018,
-    xTicks: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
-    rightMargin: 176,
-    labelColumn: true,
-    series: [
-      { data: DEST_SJU, color: TEAL, endLabel: 'San Juan  578K', endLabelDy: -9 },
-      { data: DEST_AUA, color: ORANGE, endLabel: 'Aruba  343K', endLabelDy: -25 },
-      { data: DEST_CUN, color: BLUE, endLabel: 'Cancún  283K', endLabelDy: -10 },
-      { data: DEST_PUJ, color: PURPLE, endLabel: 'Punta Cana  232K', endLabelDy: -2 },
-      { data: DEST_SDQ, color: GOLD, endLabel: 'Santo Domingo  224K', endLabelDy: 24 },
-      { data: DEST_BDA, color: GRAY, endLabel: 'Bermuda  69K', endLabelDy: -30 },
-      { data: DEST_NAS, color: SAGE, endLabel: 'Nassau  68K', endLabelDy: -2 },
-      { data: DEST_MBJ, color: BRICK, endLabel: 'Montego Bay  65K', endLabelDy: 24 },
-    ],
-    annotations: [],
-    notes: [],
-  },
   fares: {
     title: "Average winter fare from Boston, in today's dollars",
     ariaLabel:
@@ -390,9 +375,162 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
   },
 };
 
+function CompositionChart() {
+  const title = "Where Boston's Caribbean traffic goes, 2025";
+  const x0 = 64;
+  const barW = 676;
+  let acc = 0;
+  const segments = CARIBBEAN_DESTS.map((d) => {
+    const w = (d.pax2025 / CARIBBEAN_TOTAL_2025) * barW;
+    const seg = { ...d, x: x0 + acc, w };
+    acc += w;
+    return seg;
+  });
+  const legendRow = (d: (typeof CARIBBEAN_DESTS)[number], x: number, y: number) => (
+    <g key={d.name}>
+      <rect x={x} y={y - 12} width={15} height={15} fill={d.color} rx={3} />
+      <text x={x + 24} y={y} fontSize={15.5} fill="currentColor">
+        <tspan fontWeight={600}>{d.name}</tspan>
+        <tspan fillOpacity={0.72}>
+          {'  '}
+          {d.pax2025.toLocaleString('en-US')} ·{' '}
+          {((d.pax2025 / CARIBBEAN_TOTAL_2025) * 100).toFixed(1)}%
+        </tspan>
+      </text>
+    </g>
+  );
+  return (
+    <figure style={{ margin: '1.5em 0' }}>
+      <svg
+        viewBox="0 0 760 330"
+        width="100%"
+        role="img"
+        aria-label="Stacked bar of all 1,967,697 passengers from Boston to Caribbean destinations in 2025. San Juan takes 29 percent, Aruba 17, Cancun 14, Punta Cana 12 and Santo Domingo 11; the other six destinations share the remaining 16 percent."
+        style={{ display: 'block', fontFamily: 'inherit' }}
+      >
+        <title>{title}</title>
+        <text x={0} y={22} fontSize={18.5} fontWeight={700} fill="currentColor">
+          {title}
+        </text>
+        {segments.map((s) => (
+          <rect
+            key={s.name}
+            x={s.x}
+            y={54}
+            width={Math.max(s.w - 1.5, 0.5)}
+            height={60}
+            fill={s.color}
+          />
+        ))}
+        <text x={x0} y={140} fontSize={14.5} fill="currentColor" fillOpacity={0.7}>
+          All Caribbean destinations from Boston —{' '}
+          {CARIBBEAN_TOTAL_2025.toLocaleString('en-US')} passengers in 2025
+        </text>
+        {CARIBBEAN_DESTS.slice(0, 6).map((d, i) => legendRow(d, 64, 176 + i * 27))}
+        {CARIBBEAN_DESTS.slice(6).map((d, i) => legendRow(d, 404, 176 + i * 27))}
+      </svg>
+    </figure>
+  );
+}
+
+function GrowthChart() {
+  const title = 'Growth since 2018, by destination';
+  const rows = CARIBBEAN_DESTS.filter((d) => d.pax2018 > 100)
+    .slice()
+    .sort((a, b) => b.pax2025 / b.pax2018 - a.pax2025 / a.pax2018);
+  const x0 = 160;
+  const unit = 166;
+  const top = 66;
+  const pitch = 40;
+  const barH = 26;
+  const bottom = top + (rows.length - 1) * pitch + barH;
+  return (
+    <figure style={{ margin: '1.5em 0' }}>
+      <svg
+        viewBox="0 0 760 460"
+        width="100%"
+        role="img"
+        aria-label="Bar chart of passenger growth from 2018 to 2025 by Caribbean destination. Punta Cana grew 3.0 times, San Juan and Cancun about 2.5 times, Aruba, Nassau and Santo Domingo about 2 times, Montego Bay and Providenciales about 1.8 times, and Bermuda shrank to about half its 2018 traffic. St. Thomas and St. Maarten had no Boston nonstop service in 2018."
+        style={{ display: 'block', fontFamily: 'inherit' }}
+      >
+        <title>{title}</title>
+        <text x={0} y={22} fontSize={18.5} fontWeight={700} fill="currentColor">
+          {title}
+        </text>
+        {[2, 3].map((m) => (
+          <line
+            key={m}
+            x1={x0 + m * unit}
+            x2={x0 + m * unit}
+            y1={56}
+            y2={bottom + 6}
+            stroke="currentColor"
+            strokeOpacity={0.14}
+            strokeWidth={1}
+          />
+        ))}
+        <line
+          x1={x0 + unit}
+          x2={x0 + unit}
+          y1={56}
+          y2={bottom + 6}
+          stroke="currentColor"
+          strokeOpacity={0.45}
+          strokeWidth={1}
+          strokeDasharray="4 4"
+        />
+        <text
+          x={x0 + unit}
+          y={48}
+          textAnchor="middle"
+          fontSize={13}
+          fill="currentColor"
+          fillOpacity={0.7}
+        >
+          2018 level
+        </text>
+        {rows.map((d, i) => {
+          const mult = d.pax2025 / d.pax2018;
+          const y = top + i * pitch;
+          return (
+            <g key={d.name}>
+              <text
+                x={150}
+                y={y + 18}
+                textAnchor="end"
+                fontSize={15.5}
+                fontWeight={600}
+                fill="currentColor"
+              >
+                {d.name}
+              </text>
+              <rect x={x0} y={y} width={mult * unit} height={barH} fill={d.color} rx={3} />
+              <text
+                x={x0 + mult * unit + 9}
+                y={y + 18}
+                fontSize={15.5}
+                fontWeight={700}
+                fill={d.color}
+              >
+                {mult.toFixed(1)}×
+              </text>
+            </g>
+          );
+        })}
+        <text x={0} y={446} fontSize={13.5} fill="currentColor" fillOpacity={0.7}>
+          St. Thomas and St. Maarten had no Boston nonstops in 2018; both are small
+          today (31–35K a year).
+        </text>
+      </svg>
+    </figure>
+  );
+}
+
 export function BeachChart({
   kind,
 }: Readonly<{ kind: ChartKind }>) {
+  if (kind === 'composition') return <CompositionChart />;
+  if (kind === 'growth') return <GrowthChart />;
   const spec = CHARTS[kind];
   const startYear = spec.startYear ?? 2000;
   const endYear = startYear + spec.series[0].data.length - 1;
