@@ -17,8 +17,9 @@
  * The 'share' chart derives the Caribbean's percentage of all Boston
  * beach traffic (23 warm-weather destinations) from the same T-100
  * series. The 'destinations' chart plots the five big Caribbean
- * markets in absolute passengers over 2018–2025, with the remaining
- * Caribbean destinations combined as one series, from the same series. The
+ * markets in absolute passengers over 2018–2025, with the three
+ * next-largest markets (Bermuda, Nassau, Montego Bay) shown
+ * individually, from the same series. The
  * 'fares' chart is a different source: BTS DB1B (10% ticket sample),
  * average Q1 nonstop one-way fare, both directions pooled, converted to
  * 2025 dollars with CPI-U. San Juan is the only Caribbean destination in
@@ -58,15 +59,16 @@ const CB_SHARE = [
   18.4, 18.6,
 ];
 
-/** The five big Caribbean markets, passengers 2018–2025, plus the rest
- *  of the Caribbean (Nassau, Montego Bay, Providenciales, St. Thomas,
- *  Bermuda, St. Maarten) combined. */
+/** The five big Caribbean markets, passengers 2018–2025, plus the three
+ *  next-largest (Bermuda, Nassau, Montego Bay) plotted individually. */
 const DEST_SJU = [229836, 298178, 221563, 380369, 460064, 555702, 635125, 577845];
 const DEST_AUA = [174655, 220886, 73840, 168129, 232173, 293552, 325026, 343062];
-const DEST_OTHER = [239900, 287182, 103035, 118409, 192782, 240320, 280393, 307326];
 const DEST_CUN = [114284, 110660, 63217, 105100, 207979, 247193, 263712, 283104];
 const DEST_PUJ = [76449, 80835, 15461, 20636, 95490, 145011, 176040, 232093];
 const DEST_SDQ = [115299, 155771, 85441, 169773, 148447, 190571, 197703, 224267];
+const DEST_BDA = [146599, 143565, 22441, 33473, 45855, 48174, 60950, 68863];
+const DEST_NAS = [34919, 55190, 35149, 7228, 33247, 67952, 70208, 68449];
+const DEST_MBJ = [35981, 37954, 13695, 21885, 34632, 58476, 57568, 64997];
 
 /** Average Q1 nonstop one-way fares in 2025 dollars (BTS DB1B). */const FARE_FL = [
   284, 259, 256, 263, 234, 202, 216, 239, 254, 241, 247, 244, 269, 254, 273,
@@ -89,6 +91,8 @@ const TEAL = '#2e9e86';
 const PURPLE = '#a37cc4';
 const GOLD = '#b08d2e';
 const GRAY = '#8f8f8f';
+const SAGE = '#7a9e7e';
+const BRICK = '#b85c68';
 
 function fmtTick(v: number): string {
   if (v === 0) return '0';
@@ -321,7 +325,7 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
   destinations: {
     title: "Boston's Caribbean traffic since 2018: five markets pulled away",
     ariaLabel:
-      'Line chart of passengers from Boston to Caribbean destinations, 2018 to 2025. San Juan is the largest market, reaching 578 thousand in 2025 after a 635 thousand peak in 2024; Aruba reaches 343 thousand, Cancun 283 thousand, Punta Cana 232 thousand and Santo Domingo 224 thousand. All five at least roughly doubled since 2018, while every other Caribbean destination combined grew only from 240 thousand to 307 thousand.',
+      'Line chart of passengers from Boston to Caribbean destinations, 2018 to 2025. San Juan is the largest market, reaching 578 thousand in 2025 after a 635 thousand peak in 2024; Aruba reaches 343 thousand, Cancun 283 thousand, Punta Cana 232 thousand and Santo Domingo 224 thousand. The next-largest markets are far behind: Bermuda fell from 147 thousand in 2018 to 69 thousand, while Nassau and Montego Bay sit at about 68 and 65 thousand.',
     yMax: 700_000,
     yTicks: [0, 200_000, 400_000, 600_000],
     tickFormat: 'pax',
@@ -332,10 +336,12 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
     series: [
       { data: DEST_SJU, color: TEAL, endLabel: 'San Juan  578K', endLabelDy: -9 },
       { data: DEST_AUA, color: ORANGE, endLabel: 'Aruba  343K', endLabelDy: -25 },
-      { data: DEST_OTHER, color: GRAY, endLabel: 'Other Caribbean  307K', endLabelDy: -3 },
-      { data: DEST_CUN, color: BLUE, endLabel: 'Cancún  283K', endLabelDy: 18 },
-      { data: DEST_PUJ, color: PURPLE, endLabel: 'Punta Cana  232K', endLabelDy: 22 },
-      { data: DEST_SDQ, color: GOLD, endLabel: 'Santo Domingo  224K', endLabelDy: 48 },
+      { data: DEST_CUN, color: BLUE, endLabel: 'Cancún  283K', endLabelDy: -10 },
+      { data: DEST_PUJ, color: PURPLE, endLabel: 'Punta Cana  232K', endLabelDy: -2 },
+      { data: DEST_SDQ, color: GOLD, endLabel: 'Santo Domingo  224K', endLabelDy: 24 },
+      { data: DEST_BDA, color: GRAY, endLabel: 'Bermuda  69K', endLabelDy: -30 },
+      { data: DEST_NAS, color: SAGE, endLabel: 'Nassau  68K', endLabelDy: -2 },
+      { data: DEST_MBJ, color: BRICK, endLabel: 'Montego Bay  65K', endLabelDy: 24 },
     ],
     annotations: [],
     notes: [],
