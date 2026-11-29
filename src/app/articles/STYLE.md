@@ -4,7 +4,7 @@ The authoring rules that apply to all articles on ayhota.com, kept in one place 
 
 ## Claim discipline
 
-- Every quantitative claim must verify against the article's sources of record (named in its spec §3).
+- Every quantitative claim must verify against the article's sources of record (named in its spec §4).
 - No causal claim the evidence can't support. A claim that is directionally right but reads stronger than the evidence counts as unsupported.
 - **Quantities carry their baselines.** A number that invites comparison ("12 flights a week") states what it is up or down from — a bare figure the reader can't place is a defect even when it's accurate.
 
