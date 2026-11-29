@@ -556,7 +556,7 @@ function GrowthChart() {
         viewBox={`0 0 760 ${bottom + 44}`}
         width="100%"
         role="img"
-        aria-label="Bar chart of passenger growth from 2009 to 2025. Florida grew 1.9 times. Santo Domingo grew 5.6 times, Punta Cana 5.3, Cancun 3.7, Aruba and Montego Bay about 3, Providenciales and St. Maarten about 2.7, Nassau 1.8, St. Thomas about flat, and Bermuda shrank by about a third. San Juan is not plotted; its path was different."
+        aria-label="Bar chart of passenger growth from 2009 to 2025. Florida grew 1.9 times. Santo Domingo grew 5.5 times, Punta Cana 5.3, Cancun 3.7, Aruba and Montego Bay about 3, Providenciales and St. Maarten about 2.7, Nassau 1.8, St. Thomas about flat, and Bermuda shrank by about a third. San Juan is not plotted; its path was different."
         style={{ display: 'block', fontFamily: 'inherit' }}
       >
         <title>{title}</title>

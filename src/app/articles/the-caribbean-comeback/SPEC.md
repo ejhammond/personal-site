@@ -56,7 +56,7 @@ Grading follows `src/app/articles/JUDGE.md` — the judge receives JUDGE.md, thi
 ## 7. Comprehension questions and answers
 
 1. **What changed between Florida and the Caribbean in Boston's beach traffic, and over what period?** Florida's share fell 69% → 60.5% (2018–2025); the Caribbean's rose 11% → 18.6%.
-2. **Since when has the Caribbean been growing, and roughly how fast vs. Florida?** Since 2009 — everywhere except San Juan. Ex-San Juan traffic grew almost every year from 2009 (plateau ~430–445K before; 721K by 2018); the combined total looks flat until 2018 only because San Juan's fall (395K → 230K) masked the growth. Big markets up 3–5.6× since 2009; Florida 1.9×, nearly all of it before 2020.
+2. **Since when has the Caribbean been growing, and roughly how fast vs. Florida?** Since 2009 — everywhere except San Juan. Ex-San Juan traffic grew almost every year from 2009 (plateau ~430–445K before; 721K by 2018); the combined total looks flat until 2018 only because San Juan's fall (395K → 230K) masked the growth. Big markets up 3–5.5× since 2009; Florida 1.9×, nearly all of it before 2020.
 3. **Why did the Caribbean collapse after 2000?** Trips were agency-sold charter packages; 9/11 killed the agencies, online booking made the model obsolete, and almost no scheduled service existed underneath.
 4. **Why didn't Florida collapse the same way?** Its trips were always ordinary bookable scheduled flights — its sales model never broke.
 5. **Why is San Juan's story different?** Never a charter route — American's scheduled market. It fell via American's retrenchment/exit and Hurricane Maria, and boomed via new-carrier competition (Spirit 2020, Frontier 2022, Delta 2023), peaking in 2024.
