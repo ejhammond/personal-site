@@ -1,0 +1,17 @@
+/**
+ * AppShell adjustments for document flow.
+ *
+ * The shell runs with height="auto" (see src/app/layout.tsx): the page
+ * scrolls as a document instead of inside a fixed 100dvh frame, so the
+ * footer sits at the end of the content rather than pinned to the
+ * bottom of the screen.
+ *
+ * In auto mode Astryx makes the header area sticky so the nav stays
+ * visible while scrolling. We want the opposite — the header scrolls
+ * away with the page — so cancel the stickiness. The !important beats
+ * the library's StyleX rule, which carries triple :not(#\#)
+ * specificity bumps.
+ */
+.astryx-app-shell-header {
+  position: static !important;
+}
