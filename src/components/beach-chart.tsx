@@ -16,19 +16,14 @@
  *
  * The 'share' chart derives the Caribbean's percentage of all Boston
  * beach traffic (23 warm-weather destinations) from the same T-100
- * series. The
+ * series. The 'destinations' chart indexes the five big Caribbean
+ * markets to 2018 = 100 over 2018–2025, from the same series. The
  * 'fares' chart is a different source: BTS DB1B (10% ticket sample),
  * average Q1 nonstop one-way fare, both directions pooled, converted to
  * 2025 dollars with CPI-U. San Juan is the only Caribbean destination in
  * DB1B — Aruba, Cancún and Punta Cana are international and have no
  * public fare history.
  */
-
-const YEARS = [
-  2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011,
-  2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023,
-  2024, 2025,
-];
 
 const FLORIDA = [
   2858849, 2528806, 2188594, 2308349, 3442445, 3798460, 3408467, 3201251,
@@ -62,8 +57,14 @@ const CB_SHARE = [
   18.4, 18.6,
 ];
 
-/** Average Q1 nonstop one-way fares in 2025 dollars (BTS DB1B). */
-const FARE_FL = [
+/** The five big Caribbean markets indexed to 2018 = 100, 2018–2025. */
+const IDX_PUJ = [100, 106, 20, 27, 125, 190, 230, 304];
+const IDX_SJU = [100, 130, 96, 165, 200, 242, 276, 251];
+const IDX_CUN = [100, 97, 55, 92, 182, 216, 231, 248];
+const IDX_AUA = [100, 126, 42, 96, 133, 168, 186, 196];
+const IDX_SDQ = [100, 135, 74, 147, 129, 165, 171, 195];
+
+/** Average Q1 nonstop one-way fares in 2025 dollars (BTS DB1B). */const FARE_FL = [
   284, 259, 256, 263, 234, 202, 216, 239, 254, 241, 247, 244, 269, 254, 273,
   280, 267, 239, 207, 209, 186, 108, 201, 227, 221, 185,
 ];
@@ -82,6 +83,8 @@ const PLOT_H = H - M.top - M.bottom;
 const BLUE = '#5b84b8';
 const ORANGE = '#e07b24';
 const TEAL = '#2e9e86';
+const PURPLE = '#a37cc4';
+const GOLD = '#b08d2e';
 
 function fmtTick(v: number): string {
   if (v === 0) return '0';
@@ -97,12 +100,17 @@ function fmtUsd(v: number): string {
   return `$${v}`;
 }
 
-type TickFormat = 'pax' | 'pct' | 'usd';
+function fmtPlain(v: number): string {
+  return `${v}`;
+}
+
+type TickFormat = 'pax' | 'pct' | 'usd' | 'plain';
 
 const TICK_FORMATTERS: Record<TickFormat, (v: number) => string> = {
   pax: fmtTick,
   pct: fmtPct,
   usd: fmtUsd,
+  plain: fmtPlain,
 };
 
 type Annotation = Readonly<{
@@ -137,9 +145,13 @@ type ChartSpec = Readonly<{
   series: readonly Series[];
   annotations: readonly Annotation[];
   notes: readonly Annotation[];
+  /** First year of the chart's data. Defaults to 2000. */
+  startYear?: number;
+  /** X-axis tick years. Defaults to every five years, 2000–2025. */
+  xTicks?: readonly number[];
 }>;
 
-type ChartKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares';
+type ChartKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares' | 'destinations';
 
 const CHARTS: Record<ChartKind, ChartSpec> = {
   florida: {
@@ -297,6 +309,25 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
     ],
     notes: [],
   },
+  destinations: {
+    title: "Boston's five big Caribbean markets since 2018 (2018 = 100)",
+    ariaLabel:
+      'Line chart of passengers from Boston to the five biggest Caribbean and Mexico destinations, indexed so 2018 equals 100, from 2018 to 2025. Punta Cana triples; San Juan and Cancun grow about two and a half times; Aruba and Santo Domingo about double. All five dip sharply in 2020.',
+    yMax: 325,
+    yTicks: [0, 100, 200, 300],
+    tickFormat: 'plain',
+    startYear: 2018,
+    xTicks: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    series: [
+      { data: IDX_PUJ, color: PURPLE, endLabel: 'Punta Cana  3.0×', endLabelDy: -14 },
+      { data: IDX_SJU, color: TEAL, endLabel: 'San Juan  2.5×', endLabelDy: -16 },
+      { data: IDX_CUN, color: BLUE, endLabel: 'Cancún  2.5×', endLabelDy: 26 },
+      { data: IDX_AUA, color: ORANGE, endLabel: 'Aruba  2.0×', endLabelDy: -16 },
+      { data: IDX_SDQ, color: GOLD, endLabel: 'Santo Domingo  1.9×', endLabelDy: 26 },
+    ],
+    annotations: [],
+    notes: [],
+  },
   fares: {
     title: "Average winter fare from Boston, in today's dollars",
     ariaLabel:
@@ -345,11 +376,13 @@ export function BeachChart({
   kind,
 }: Readonly<{ kind: ChartKind }>) {
   const spec = CHARTS[kind];
+  const startYear = spec.startYear ?? 2000;
+  const endYear = startYear + spec.series[0].data.length - 1;
   const x = (year: number) =>
-    M.left + ((year - 2000) / 25) * PLOT_W;
+    M.left + ((year - startYear) / (endYear - startYear)) * PLOT_W;
   const y = (v: number) => M.top + PLOT_H * (1 - v / spec.yMax);
   const point = (data: readonly number[], year: number) =>
-    ({ px: x(year), py: y(data[year - 2000]) });
+    ({ px: x(year), py: y(data[year - startYear]) });
 
   const renderLabel = (
     a: Annotation,
@@ -429,12 +462,12 @@ export function BeachChart({
             </text>
           </g>
         ))}
-        {[2000, 2005, 2010, 2015, 2020, 2025].map((yr) => (
+        {(spec.xTicks ?? [2000, 2005, 2010, 2015, 2020, 2025]).map((yr) => (
           <text
             key={yr}
             x={x(yr)}
             y={H - 8}
-            textAnchor={yr === 2000 ? 'start' : yr === 2025 ? 'end' : 'middle'}
+            textAnchor={yr === startYear ? 'start' : yr === endYear ? 'end' : 'middle'}
             fontSize={14.5}
             fill="currentColor"
             fillOpacity={0.7}
@@ -446,7 +479,7 @@ export function BeachChart({
           <g key={si}>
             <polyline
               points={s.data
-                .map((v, i) => `${x(YEARS[i]).toFixed(1)},${y(v).toFixed(1)}`)
+                .map((v, i) => `${x(startYear + i).toFixed(1)},${y(v).toFixed(1)}`)
                 .join(' ')}
               fill="none"
               stroke={s.color}
@@ -455,12 +488,12 @@ export function BeachChart({
               strokeLinecap="round"
             />
             {s.data.map((v, i) => (
-              <circle key={i} cx={x(YEARS[i])} cy={y(v)} r={3} fill={s.color} />
+              <circle key={i} cx={x(startYear + i)} cy={y(v)} r={3} fill={s.color} />
             ))}
             {s.endLabel != null && (
               <text
-                x={x(2025)}
-                y={y(s.data[25]) + (s.endLabelDy ?? -13)}
+                x={x(endYear)}
+                y={y(s.data[s.data.length - 1]) + (s.endLabelDy ?? -13)}
                 textAnchor="end"
                 fontSize={15.5}
                 fontWeight={700}
@@ -471,7 +504,7 @@ export function BeachChart({
             )}
             {s.startLabel != null && (
               <text
-                x={x(2000) + 8}
+                x={x(startYear) + 8}
                 y={y(s.data[0]) - 13}
                 textAnchor="start"
                 fontSize={15.5}
@@ -492,7 +525,7 @@ export function BeachChart({
               <text
                 key={li}
                 x={x(a.year) + a.dx}
-                y={y(spec.series[a.color === BLUE ? 0 : 1].data[a.year - 2000]) + a.dy + li * 19}
+                y={y(spec.series[a.color === BLUE ? 0 : 1].data[a.year - startYear]) + a.dy + li * 19}
                 textAnchor={a.anchor}
                 fontSize={15}
                 fill={a.color}
