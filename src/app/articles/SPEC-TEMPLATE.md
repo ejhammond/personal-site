@@ -4,7 +4,7 @@ Copy this file to `src/app/articles/<slug>/SPEC.md` when an article is commissio
 
 ## How this spec is used
 
-The spec is the grading contract for the article. Graders (human or agent) work from the spec and the article alone — intent, definitions, ground truth, and checks live in the spec, not in anyone's memory of the drafting process. The iteration loop: draft a change → run the gates (§5.1–5.3) → run the signals (§5.4–5.5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it.
+The spec is the grading contract for the article. Graders (human or agent) work from the spec and the article alone — intent, definitions, ground truth, and checks live in the spec, not in anyone's memory of the drafting process. Grading itself follows `JUDGE.md` in this folder: the judge receives JUDGE.md, the spec, and the article. The iteration loop: draft a change → run the gates (JUDGE.md §1–§3) → run the signals (JUDGE.md §4–§5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it.
 
 Status: *draft / adopted (date, by whom).*
 
@@ -13,11 +13,11 @@ Status: *draft / adopted (date, by whom).*
 - **What it is:** *genre, venue, and the one-line premise.*
 - **Audience:** *who it's for, what they know, what they don't. Terms the piece relies on are explained in-line or listed here.*
 - **Through-line (one sentence):** *the single claim the whole piece serves. If it takes two sentences, the piece has two through-lines — pick one.*
-- **Hook and payoff:** *the question or promise the opening makes, and the answer the ending must deliver. An opening that isn't paid off is a defect (§5.3).*
+- **Hook and payoff:** *the question or promise the opening makes, and the answer the ending must deliver. An opening that isn't paid off is a defect (JUDGE.md §3).*
 
 ## 2. Intended summary
 
-*The two sentences a cold reader's summary should amount to. The summary check (§5.4) grades against this text, so write it as the message you want received — not as a teaser.*
+*The two sentences a cold reader's summary should amount to. The summary check (JUDGE.md §4) grades against this text, so write it as the message you want received — not as a teaser.*
 
 > *Sentence one: the finding. Sentence two: why it's true / why it matters.*
 
@@ -39,29 +39,11 @@ Status: *draft / adopted (date, by whom).*
 - **No correction acknowledgments [standing]:** an unpublished draft needs no confessions; fix silently.
 - *Per-article additions: anything this piece specifically must do or avoid.*
 
-## 5. Metrics [standing]
+## 5. Grading
 
-Gates must pass before signals are run. A change is accepted only if all gates pass and the signals do not regress.
+Grading follows `JUDGE.md` in this folder — the judge receives JUDGE.md, this spec, and the article, and runs its five checks (fact/claim checking, internal consistency, and grammar/structure as gates; comprehension/summary and pairwise comparison as signals). The grading method is **not** copied into the spec; this spec's job is to supply the inputs those checks need: §1 intent, §2 intended summary, §3 ground truth, §4 constraints, §6 quiz.
 
-### 5.1 Fact / claim checking — gate
-
-Every claim in the text is inventoried and checked: quantitative claims against the sources of record (per §3), non-quantitative claims (events, dates, causal assertions) for support. Bar: **all claims supported.**
-
-### 5.2 Internal consistency — gate
-
-The same quantity reads the same everywhere it appears (text, charts, captions, text alternatives); category labels name one bucket, defined once (§3); no statement contradicts another.
-
-### 5.3 Grammar / structure — gate
-
-Zero mechanical errors (grammar/spelling pass). Structure: every section serves the through-line, in an order a cold reader can follow; nothing is present that the argument doesn't use downstream; the §1 payoff is delivered.
-
-### 5.4 Comprehension / summary check — signal
-
-A fresh grader reads only the article, then (a) answers the §6 quiz — score = fraction correct against the given answers; (b) writes a two-sentence summary, compared against §2 for the intended message. Run blind: the grader sees neither the rest of this spec nor any drafting history. (The quiz and §2 are revealed only after the grader has read the article.)
-
-### 5.5 Pairwise comparison — signal
-
-Two versions of the piece, blind and order-randomized, judged against §1 and §4: which better lands the through-line, in the specified voice, at the specified length? Repeated judgments, majority wins. An edit is accepted only on a win outside the noise band; ties keep the incumbent.
+*Per-article grading notes (extra checks, different bars): none by default — add only genuine exceptions, and say why.*
 
 ## 6. Comprehension questions and answers
 
