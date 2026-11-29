@@ -77,7 +77,6 @@ const FARE_SJU = [
 const W = 760;
 const H = 440;
 const M = { top: 46, right: 20, bottom: 34, left: 64 };
-const PLOT_W = W - M.left - M.right;
 const PLOT_H = H - M.top - M.bottom;
 
 const BLUE = '#5b84b8';
@@ -149,6 +148,11 @@ type ChartSpec = Readonly<{
   startYear?: number;
   /** X-axis tick years. Defaults to every five years, 2000–2025. */
   xTicks?: readonly number[];
+  /** Right margin override, for charts whose end labels sit in a column
+   *  beside the plot instead of over the lines. */
+  rightMargin?: number;
+  /** Render end labels in a column right of the plot, anchored start. */
+  labelColumn?: boolean;
 }>;
 
 type ChartKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares' | 'destinations';
@@ -318,12 +322,14 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
     tickFormat: 'plain',
     startYear: 2018,
     xTicks: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    rightMargin: 176,
+    labelColumn: true,
     series: [
       { data: IDX_PUJ, color: PURPLE, endLabel: 'Punta Cana  3.0×', endLabelDy: -14 },
-      { data: IDX_SJU, color: TEAL, endLabel: 'San Juan  2.5×', endLabelDy: -16 },
-      { data: IDX_CUN, color: BLUE, endLabel: 'Cancún  2.5×', endLabelDy: 26 },
-      { data: IDX_AUA, color: ORANGE, endLabel: 'Aruba  2.0×', endLabelDy: -16 },
-      { data: IDX_SDQ, color: GOLD, endLabel: 'Santo Domingo  1.9×', endLabelDy: 26 },
+      { data: IDX_SJU, color: TEAL, endLabel: 'San Juan  2.5×', endLabelDy: -40 },
+      { data: IDX_CUN, color: BLUE, endLabel: 'Cancún  2.5×', endLabelDy: -6 },
+      { data: IDX_AUA, color: ORANGE, endLabel: 'Aruba  2.0×', endLabelDy: -28 },
+      { data: IDX_SDQ, color: GOLD, endLabel: 'Santo Domingo  1.9×', endLabelDy: 20 },
     ],
     annotations: [],
     notes: [],
@@ -378,8 +384,10 @@ export function BeachChart({
   const spec = CHARTS[kind];
   const startYear = spec.startYear ?? 2000;
   const endYear = startYear + spec.series[0].data.length - 1;
+  const rightEdge = W - (spec.rightMargin ?? M.right);
+  const plotW = rightEdge - M.left;
   const x = (year: number) =>
-    M.left + ((year - startYear) / (endYear - startYear)) * PLOT_W;
+    M.left + ((year - startYear) / (endYear - startYear)) * plotW;
   const y = (v: number) => M.top + PLOT_H * (1 - v / spec.yMax);
   const point = (data: readonly number[], year: number) =>
     ({ px: x(year), py: y(data[year - startYear]) });
@@ -443,7 +451,7 @@ export function BeachChart({
           <g key={t}>
             <line
               x1={M.left}
-              x2={W - M.right}
+              x2={rightEdge}
               y1={y(t)}
               y2={y(t)}
               stroke="currentColor"
@@ -492,9 +500,9 @@ export function BeachChart({
             ))}
             {s.endLabel != null && (
               <text
-                x={x(endYear)}
+                x={spec.labelColumn ? x(endYear) + 12 : x(endYear)}
                 y={y(s.data[s.data.length - 1]) + (s.endLabelDy ?? -13)}
-                textAnchor="end"
+                textAnchor={spec.labelColumn ? 'start' : 'end'}
                 fontSize={15.5}
                 fontWeight={700}
                 fill={s.color}
