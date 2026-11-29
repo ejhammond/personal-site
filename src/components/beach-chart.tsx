@@ -284,14 +284,21 @@ const CHARTS: Record<LineKind, ChartSpec> = {
     notes: [],
   },
   'san-juan': {
-    title: 'Boston–San Juan passengers, 2000–2025: knocked down by Maria, back bigger',
+    title: 'Boston–San Juan passengers, 2000–2025: the long decline, then the boom',
     ariaLabel:
-      'Line chart of Boston to San Juan passengers from 2000 to 2025, annotated with Hurricane Maria in 2017, the 2018 trough, and the 2024 all-time high.',
+      'Line chart of Boston to San Juan passengers from 2000 to 2025. Traffic declines from about 395,000 in 2005 to a trough of 229,836 in 2018, the year after Hurricane Maria, then climbs steeply to an all-time high of 635,125 in 2024.',
     yMax: 750_000,
     yTicks: [0, 250_000, 500_000, 750_000],
     tickFormat: 'pax',
     series: [{ data: SAN_JUAN, color: TEAL }],
     annotations: [
+      {
+        year: 2005,
+        lines: ['2005: 395K'],
+        dx: 0,
+        dy: -42,
+        anchor: 'middle',
+      },
       {
         year: 2017,
         lines: ['2017: Hurricane Maria'],
