@@ -58,6 +58,15 @@ const CB_SHARE = [
   18.4, 18.6,
 ];
 
+const BLUE = '#5b84b8';
+const ORANGE = '#e07b24';
+const TEAL = '#2e9e86';
+const PURPLE = '#a37cc4';
+const GOLD = '#b08d2e';
+const GRAY = '#8f8f8f';
+const SAGE = '#7a9e7e';
+const BRICK = '#b85c68';
+
 /** Every Caribbean destination from Boston, with 2018 and 2025
  *  passengers. Drives the 'composition' stacked bar (2025 shares) and
  *  the 'growth' bar chart (2025 vs 2018 multiples). Colors match the
@@ -92,15 +101,6 @@ const W = 760;
 const H = 440;
 const M = { top: 46, right: 20, bottom: 34, left: 64 };
 const PLOT_H = H - M.top - M.bottom;
-
-const BLUE = '#5b84b8';
-const ORANGE = '#e07b24';
-const TEAL = '#2e9e86';
-const PURPLE = '#a37cc4';
-const GOLD = '#b08d2e';
-const GRAY = '#8f8f8f';
-const SAGE = '#7a9e7e';
-const BRICK = '#b85c68';
 
 function fmtTick(v: number): string {
   if (v === 0) return '0';
