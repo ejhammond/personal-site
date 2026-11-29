@@ -14,8 +14,9 @@
  * airport's recorded 2000 traffic). The Caribbean aggregate's 2000 value
  * is reduced by the same 133,587.
  *
- * The 'share' chart derives the Caribbean's percentage of the combined
- * Florida + Caribbean passenger flow from the same T-100 series. The
+ * The 'share' chart derives the Caribbean's percentage of all Boston
+ * beach traffic (23 warm-weather destinations) from the same T-100
+ * series. The
  * 'fares' chart is a different source: BTS DB1B (10% ticket sample),
  * average Q1 nonstop one-way fare, both directions pooled, converted to
  * 2025 dollars with CPI-U. San Juan is the only Caribbean destination in
@@ -54,11 +55,11 @@ const SAN_JUAN = [
   229836, 298178, 221563, 380369, 460064, 555702, 635125, 577845,
 ];
 
-/** Caribbean share (%) of the combined Florida + Caribbean flow. */
+/** Caribbean share (%) of all Boston beach traffic (23 destinations). */
 const CB_SHARE = [
-  21.0, 18.5, 19.8, 19.6, 16.4, 14.7, 14.6, 16.8, 15.8, 16.2, 17.8, 14.5,
-  14.5, 15.2, 15.9, 15.9, 16.0, 15.2, 13.9, 15.6, 17.0, 16.2, 18.6, 21.3,
-  22.7, 23.5,
+  19.5, 16.7, 18.0, 17.8, 15.2, 13.7, 13.1, 14.9, 14.1, 14.3, 16.0, 12.9,
+  12.7, 12.8, 13.0, 13.0, 13.1, 12.5, 11.2, 12.5, 14.5, 13.7, 15.3, 17.4,
+  18.4, 18.6,
 ];
 
 /** Average Q1 nonstop one-way fares in 2025 dollars (BTS DB1B). */
@@ -264,31 +265,31 @@ const CHARTS: Record<ChartKind, ChartSpec> = {
     notes: [],
   },
   share: {
-    title: "The Caribbean's share of Boston's combined Florida + Caribbean traffic, 2000–2025",
+    title: "The Caribbean's share of Boston's beach traffic, 2000–2025",
     ariaLabel:
-      'Line chart of the Caribbean and Mexico share of combined Boston Logan traffic to Florida and the Caribbean, 2000 to 2025. The share falls from 21 percent in 2000 to a low of 13.9 percent in 2018, then climbs to 23.5 percent in 2025.',
-    yMax: 100,
-    yTicks: [0, 25, 50, 75, 100],
+      'Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025. The share falls from 19.5 percent in 2000 to a low of 11.2 percent in 2018, then climbs to 18.6 percent in 2025.',
+    yMax: 25,
+    yTicks: [0, 5, 10, 15, 20, 25],
     tickFormat: 'pct',
     series: [{ data: CB_SHARE, color: ORANGE }],
     annotations: [
       {
         year: 2000,
-        lines: ['2000: 21%'],
+        lines: ['2000: 19.5%'],
         dx: 10,
         dy: -14,
         anchor: 'start',
       },
       {
         year: 2018,
-        lines: ['2018: the low, 13.9%'],
+        lines: ['2018: the low, 11.2%'],
         dx: 0,
         dy: 36,
         anchor: 'middle',
       },
       {
         year: 2025,
-        lines: ['2025: 23.5%'],
+        lines: ['2025: 18.6%'],
         dx: -4,
         dy: -16,
         anchor: 'end',
