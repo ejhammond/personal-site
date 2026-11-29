@@ -9,7 +9,7 @@ Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format
 - **What it is:** a light, informational, one-page essay for ayhota.com, written from Aruba. Personal observation (lots of visitors from MA) opens into federal flight data.
 - **Audience:** general readers, Boston-flavored. No assumed knowledge — any industry term the piece relies on (e.g. "charter") is explained in-line.
 - **Through-line (one sentence):** Florida owned Boston's beach traffic; the Caribbean's share collapsed when the travel-agency/charter model died after 9/11 and online booking replaced it; scheduled airlines (JetBlue, then Delta) rebuilt the routes from ~2009; San Juan is the exception, dropped by American Airlines and picked up again by others.
-- **The lede:** is Aruba's popularity with MA beach-goers new, or is it a comeback? The takeaway the piece must land: Aruba IS becoming more popular — and it is a comeback story, not a new arrival.
+- **The lede:** is Aruba becoming more popular? **The payoff:** yes — and it's an interesting comeback story, not a new arrival.
 
 ## 2. Intended summary
 
@@ -48,7 +48,7 @@ Grading follows `src/app/articles/JUDGE.md` — the judge receives JUDGE.md, thi
 4. **Why didn't Florida collapse the same way?** Its trips were always ordinary bookable scheduled flights — its sales model never broke.
 5. **Why is San Juan's story different?** Never a charter route — American's scheduled market. It fell via American's retrenchment/exit and Hurricane Maria, and boomed via new-carrier competition (Spirit 2020, Frontier 2022, Delta 2023), peaking in 2024.
 6. **Is the Caribbean's current share a record?** No — 18.6% is still about a point below 2000's 19.5%, though volume is more than double.
-7. **Is Aruba's popularity new?** No — it's a comeback. Aruba was a major Boston market in 2000, lost that when the charter model collapsed, and has rebuilt to near its old share on more than double the volume.
+7. **Is Aruba becoming more popular?** Yes — and it's a comeback story, not a new arrival: Aruba was a major Boston market in 2000, lost that when the charter model collapsed, and has rebuilt to near its old share on more than double the volume.
 
 ## 7. Known soft spots (open as of adoption)
 
