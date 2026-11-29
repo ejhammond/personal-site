@@ -1,6 +1,6 @@
 # Spec — "The Caribbean Comeback"
 
-The grading contract for this article. Graders (human or agent) work from this document and the article alone: intent, definitions, ground truth, and the checks live here, not in anyone's memory of the drafting process. The iteration loop: draft a change → run the gates (JUDGE.md §1–§3) → run the signals (JUDGE.md §4–§5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it.
+The grading contract for this article. Graders (human or agent) work from this document and the article alone: intent, definitions, ground truth, and the checks live here, not in anyone's memory of the drafting process. The iteration loop: draft a change → run the gates (JUDGE.md §1–§3) → run the signals (JUDGE.md §4–§5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it. Open feedback (JUDGE.md §6) runs alongside the loop and is advisory only — it feeds the writer, never the acceptance decision.
 
 Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format follows `src/app/articles/SPEC-TEMPLATE.md`.
 

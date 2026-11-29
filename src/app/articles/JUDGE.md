@@ -51,10 +51,20 @@ Run at least three independent judgments and report the split (e.g. 3–0, 2–1
 
 **Output: the split, and the deciding reasons quoted from both versions.**
 
+## 6. Open feedback — advisory, never scored
+
+The checks above can only reject regressions; by themselves they make a piece *correct*, never better than correct. This phase is the forward driver.
+
+**Protocol:** same inputs and blindness as the other phases (this file, STYLE.md, the spec, the article — nothing else, no drafting history). Run it on a version that passes the gates. Read the piece as a reader, for general quality, style, and readability: pacing, rhythm, prose working harder than it needs to, passages that gesture instead of say, anything a good reader would stumble on that no rule names yet.
+
+**Output:** a short list of observations, each quoting the passage and naming the cost to the reader. **No scores, no verdicts, no pass/fail — and no effect on the acceptance rule.** The list goes to the writer for consideration; the writer decides what to act on, and any resulting edit re-enters the normal loop (gates, signals, pairwise) like any other change.
+
+**Graduation:** when the same observation recurs across drafts or pieces, propose it to EJ as a STYLE.md rule. That is how taste becomes criteria: this phase finds it, EJ rules on it, and from then on the gates enforce it.
+
 ## Acceptance rule
 
-A change is accepted if and only if: all three gates pass on the new version, **and** the comprehension/summary check does not regress against the incumbent, **and** pairwise prefers the new version outside the noise band. Ties keep the incumbent.
+A change is accepted if and only if: all three gates pass on the new version, **and** the comprehension/summary check does not regress against the incumbent, **and** pairwise prefers the new version outside the noise band. Ties keep the incumbent. Open feedback (§6) never accepts or rejects a change.
 
 ## Reporting
 
-One report per grading run: per-check verdicts, the claim inventory, findings with exact quotes, signal scores, and proposed §7 additions. File it where the spec's process says (default: alongside the article's working notes); EJ sees the verdicts and any gate failures.
+One report per grading run: per-check verdicts, the claim inventory, findings with exact quotes, signal scores, and proposed §7 additions. The §6 open-feedback list is reported in its own section, clearly marked advisory. File it where the spec's process says (default: alongside the article's working notes); EJ sees the verdicts and any gate failures.

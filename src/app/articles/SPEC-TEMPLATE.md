@@ -4,7 +4,7 @@ Copy this file to `src/app/articles/<slug>/SPEC.md` when an article is commissio
 
 ## How this spec is used
 
-The spec is the grading contract for the article. Graders (human or agent) work from the spec and the article alone — intent, definitions, ground truth, and checks live in the spec, not in anyone's memory of the drafting process. Grading itself follows `JUDGE.md` in this folder: the judge receives JUDGE.md, the spec, and the article. The iteration loop: draft a change → run the gates (JUDGE.md §1–§3) → run the signals (JUDGE.md §4–§5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it.
+The spec is the grading contract for the article. Graders (human or agent) work from the spec and the article alone — intent, definitions, ground truth, and checks live in the spec, not in anyone's memory of the drafting process. Grading itself follows `JUDGE.md` in this folder: the judge receives JUDGE.md, the spec, and the article. The iteration loop: draft a change → run the gates (JUDGE.md §1–§3) → run the signals (JUDGE.md §4–§5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it. Open feedback (JUDGE.md §6) runs alongside the loop and is advisory only — it feeds the writer, never the acceptance decision.
 
 Status: *draft / adopted (date, by whom).*
 
