@@ -72,17 +72,17 @@ const BRICK = '#b85c68';
  *  the 'growth' bar chart (2025 vs 2018 multiples). Colors match the
  *  destinations' line colors elsewhere in the article. */
 const CARIBBEAN_DESTS = [
-  { name: 'San Juan', color: TEAL, pax2018: 229836, pax2025: 577845 },
-  { name: 'Aruba', color: ORANGE, pax2018: 174655, pax2025: 343062 },
-  { name: 'Cancún', color: BLUE, pax2018: 114284, pax2025: 283104 },
-  { name: 'Punta Cana', color: PURPLE, pax2018: 76449, pax2025: 232093 },
-  { name: 'Santo Domingo', color: GOLD, pax2018: 115299, pax2025: 224267 },
-  { name: 'Bermuda', color: GRAY, pax2018: 146599, pax2025: 68863 },
-  { name: 'Nassau', color: SAGE, pax2018: 34919, pax2025: 68449 },
-  { name: 'Montego Bay', color: BRICK, pax2018: 35981, pax2025: 64997 },
-  { name: 'Providenciales', color: '#6390a8', pax2018: 22399, pax2025: 39346 },
-  { name: 'St. Thomas', color: '#9c7b54', pax2018: 0, pax2025: 35079 },
-  { name: 'St. Maarten', color: '#707a9e', pax2018: 2, pax2025: 30592 },
+  { name: 'San Juan', color: TEAL, pax2018: 229836, pax2009: 282299, pax2025: 577845 },
+  { name: 'Aruba', color: ORANGE, pax2018: 174655, pax2009: 113910, pax2025: 343062 },
+  { name: 'Cancún', color: BLUE, pax2018: 114284, pax2009: 75600, pax2025: 283104 },
+  { name: 'Punta Cana', color: PURPLE, pax2018: 76449, pax2009: 43928, pax2025: 232093 },
+  { name: 'Santo Domingo', color: GOLD, pax2018: 115299, pax2009: 40440, pax2025: 224267 },
+  { name: 'Bermuda', color: GRAY, pax2018: 146599, pax2009: 102387, pax2025: 68863 },
+  { name: 'Nassau', color: SAGE, pax2018: 34919, pax2009: 38931, pax2025: 68449 },
+  { name: 'Montego Bay', color: BRICK, pax2018: 35981, pax2009: 21845, pax2025: 64997 },
+  { name: 'Providenciales', color: '#6390a8', pax2018: 22399, pax2009: 14758, pax2025: 39346 },
+  { name: 'St. Thomas', color: '#9c7b54', pax2018: 0, pax2009: 32809, pax2025: 35079 },
+  { name: 'St. Maarten', color: '#707a9e', pax2018: 2, pax2009: 11462, pax2025: 30592 },
 ] as const;
 
 const CARIBBEAN_TOTAL_2025 = CARIBBEAN_DESTS.reduce((a, d) => a + d.pax2025, 0);
@@ -440,19 +440,21 @@ function CompositionChart() {
 }
 
 function GrowthChart() {
-  const title = 'Growth since 2018, by destination';
+  const title = 'Growth since 2009, by destination';
   const florida = {
     name: 'Florida (6 airports)',
     color: BLUE,
-    pax2018: 4390889,
+    pax2009: 2880500,
     pax2025: 5390523,
   };
-  const caribbean = CARIBBEAN_DESTS.filter((d) => d.pax2018 > 100)
+  const caribbean = CARIBBEAN_DESTS.filter(
+    (d) => d.name !== 'San Juan' && d.pax2009 > 0,
+  )
     .slice()
-    .sort((a, b) => b.pax2025 / b.pax2018 - a.pax2025 / a.pax2018);
+    .sort((a, b) => b.pax2025 / b.pax2009 - a.pax2025 / a.pax2009);
   const rows = [florida, ...caribbean];
   const x0 = 160;
-  const unit = 166;
+  const unit = 88;
   const top = 66;
   const pitch = 40;
   const barH = 26;
@@ -463,14 +465,14 @@ function GrowthChart() {
         viewBox={`0 0 760 ${bottom + 44}`}
         width="100%"
         role="img"
-        aria-label="Bar chart of passenger growth from 2018 to 2025. Florida grew 1.2 times. Among Caribbean destinations, Punta Cana grew 3.0 times, San Juan and Cancun about 2.5 times, Aruba, Nassau and Santo Domingo about 2 times, Montego Bay and Providenciales about 1.8 times, and Bermuda shrank to about half its 2018 traffic. St. Thomas and St. Maarten had no Boston nonstop service in 2018."
+        aria-label="Bar chart of passenger growth from 2009 to 2025. Florida grew 1.9 times. Santo Domingo grew 5.6 times, Punta Cana 5.3, Cancun 3.7, Aruba and Montego Bay about 3, Providenciales and St. Maarten about 2.7, Nassau 1.8, St. Thomas about flat, and Bermuda shrank by about a third. San Juan is not plotted; its path was different."
         style={{ display: 'block', fontFamily: 'inherit' }}
       >
         <title>{title}</title>
         <text x={0} y={22} fontSize={18.5} fontWeight={700} fill="currentColor">
           {title}
         </text>
-        {[2, 3].map((m) => (
+        {[2, 3, 4, 5].map((m) => (
           <line
             key={m}
             x1={x0 + m * unit}
@@ -500,10 +502,10 @@ function GrowthChart() {
           fill="currentColor"
           fillOpacity={0.7}
         >
-          2018 level
+          2009 level
         </text>
         {rows.map((d, i) => {
-          const mult = d.pax2025 / d.pax2018;
+          const mult = d.pax2025 / d.pax2009;
           const y = top + i * pitch;
           return (
             <g key={d.name}>
@@ -542,8 +544,7 @@ function GrowthChart() {
           );
         })}
         <text x={0} y={bottom + 30} fontSize={13.5} fill="currentColor" fillOpacity={0.7}>
-          St. Thomas and St. Maarten had no Boston nonstops in 2018; both are small
-          today (31–35K a year).
+          San Juan isn't plotted — it took a different path, told below.
         </text>
       </svg>
     </figure>
