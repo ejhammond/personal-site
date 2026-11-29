@@ -1,6 +1,6 @@
 # Article spec — TEMPLATE
 
-Copy this file to `src/app/articles/<slug>/SPEC.md` when an article is commissioned, and fill it in before or alongside the first draft. Replace every *italic guidance line* with real content; delete the guidance when done. Sections marked **[standing]** carry EJ's defaults — keep them unless the article genuinely needs an exception, and note the exception in the spec.
+Copy this file to `src/app/articles/<slug>/SPEC.md` when an article is commissioned, and fill it in before or alongside the first draft. Replace every *italic guidance line* with real content; delete the guidance when done. Standing rules are **not** copied into specs: grading lives in `JUDGE.md` and voice/constraints in `STYLE.md`, both in this folder — specs reference them and keep only what makes the article unique.
 
 ## How this spec is used
 
@@ -32,12 +32,10 @@ Status: *draft / adopted (date, by whom).*
 
 ## 4. Constraints and voice
 
+Standing voice and constraint rules live in `STYLE.md` in this folder (claim discipline, voice, editing rules) and apply to every article in full — they are **not** copied into the spec. This section holds only what's unique to the piece:
+
 - **Length:** *word budget for prose. Charts and images carry detail so prose doesn't have to.*
-- **Claim discipline [standing]:** every quantitative claim must verify against the sources of record; no causal claim the evidence can't support; a claim that is directionally right but reads stronger than the evidence counts as unsupported.
-- **Voice [standing]:** direct, dry, plainspoken. No stock phrases, no throat-clearing superlatives, no filler intensifiers. Struck words and phrases are added here as EJ strikes them.
-- **Simplify by deleting [standing]:** rather than annotating, glossing, or hedging in-line.
-- **No correction acknowledgments [standing]:** an unpublished draft needs no confessions; fix silently.
-- *Per-article additions: anything this piece specifically must do or avoid.*
+- *Per-article additions: anything this piece specifically must do or avoid, and any genuine exception to STYLE.md (with the reason).*
 
 ## 5. Grading
 

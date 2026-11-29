@@ -4,7 +4,7 @@ The standing grading method for every article on ayhota.com. It lives here once,
 
 ## Inputs and rules of engagement
 
-- A judge receives exactly three things: **this file, the article's SPEC.md, and the article.** Nothing else — no drafting history, no author commentary, no earlier versions (pairwise excepted: both versions are provided, blind).
+- A judge receives exactly four things: **this file, STYLE.md (standing voice and constraints), the article's SPEC.md, and the article.** Nothing else — no drafting history, no author commentary, no earlier versions (pairwise excepted: both versions are provided, blind).
 - **The author of a change never grades it.** If you wrote or edited the text in front of you, hand the grading to a fresh judge.
 - Gates run first, in order (§1–§3). Signals (§4–§5) run only on versions that pass all gates.
 - Findings quote exact phrases. The report gives verdicts and evidence; it never rewrites the article. Editors and EJ act on the report.
@@ -45,7 +45,7 @@ Protocol, in this order:
 
 ## 5. Pairwise comparison — signal
 
-Two versions of the piece, labeled A and B with the assignment randomized per judgment, and no indication of which is newer. Judge against the spec's §1 (through-line, payoff) and §4 (voice, length): which version better lands the intended message, in the intended voice, at the intended length?
+Two versions of the piece, labeled A and B with the assignment randomized per judgment, and no indication of which is newer. Judge against the spec's §1 (through-line, payoff), the spec's §4 (per-article constraints), and STYLE.md (standing voice): which version better lands the intended message, in the intended voice, at the intended length?
 
 Run at least three independent judgments and report the split (e.g. 3–0, 2–1). A one-judgment margin is within the noise band and counts as a tie.
 

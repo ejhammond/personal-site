@@ -31,11 +31,9 @@ Graders fact-check against these definitions, not their own assumptions.
 
 ## 4. Constraints and voice
 
+Standing voice and constraint rules live in `src/app/articles/STYLE.md` and apply in full. What is unique to this piece:
+
 - **Length:** one page, roughly 600 words of prose. Charts carry detail so prose doesn't have to.
-- **Every quantitative claim** must verify against the dataset of record. **No causal claim the data can't support.**
-- **Voice:** direct, dry, plainspoken. No stock phrases ("zoom out…"), no throat-clearing superlatives, no filler intensifiers.
-- **Simplify by deleting** rather than annotating or glossing.
-- **No correction acknowledgments** — the piece was never published in any earlier form, so nothing needs confessing.
 
 ## 5. Grading
 
