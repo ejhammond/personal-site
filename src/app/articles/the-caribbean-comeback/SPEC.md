@@ -9,7 +9,7 @@ Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format
 - **What it is:** a light, informational, one-page essay for ayhota.com, written from Aruba. Personal observation (lots of visitors from MA) opens into federal flight data.
 - **Audience:** general readers, Boston-flavored. No assumed knowledge — any industry term the piece relies on (e.g. "charter") is explained in-line.
 - **Through-line (one sentence):** Florida owned Boston's beach traffic; the Caribbean's share collapsed when the travel-agency/charter model died after 9/11 and online booking replaced it; scheduled airlines (JetBlue, then Delta) rebuilt the routes from ~2009; San Juan is the exception, dropped by American Airlines and picked up again by others.
-- **The lede:** is Aruba getting more popular for MA beach-goers over the last 8 years or has it always been popular and we only noticed recently?
+- **The lede:** is Aruba's popularity with MA beach-goers new, or is it a comeback? The takeaway the piece must land: Aruba IS becoming more popular — and it is a comeback story, not a new arrival.
 
 ## 2. Intended summary
 
@@ -28,6 +28,7 @@ Graders fact-check against these definitions, not their own assumptions.
 - **Traffic and growth figures** cover all eleven Caribbean destinations: the five above plus Bermuda, Nassau, Montego Bay, Providenciales, St. Thomas, St. Maarten.
 - **Known data defect:** Omni Air International's 2000 Boston–Aruba filing duplicates one month four times. Use the corrected figure (142,411) wherever 2000 Aruba or Caribbean totals are checked.
 - **Anchors:** destination growth is measured from 2009 (the region's post-charter bottom); share change is measured from 2018 (the share's trough). San Juan is excluded from the growth chart on purpose — its mechanism differs and it has its own section.
+- **Ground-truth figures graders may need:** in 2000, ~50% of the Caribbean's Boston passengers flew charters (service class L); to Aruba, Cancún, and Punta Cana the charter share was near-total; scheduled (class F) Boston–Aruba passengers in 2000 totaled exactly 985; Boston–San Juan departures were 2,135 in 2019 and 4,039 in 2024 (nearly double).
 
 ## 4. Constraints and voice
 
@@ -47,7 +48,7 @@ Grading follows `src/app/articles/JUDGE.md` — the judge receives JUDGE.md, thi
 4. **Why didn't Florida collapse the same way?** Its trips were always ordinary bookable scheduled flights — its sales model never broke.
 5. **Why is San Juan's story different?** Never a charter route — American's scheduled market. It fell via American's retrenchment/exit and Hurricane Maria, and boomed via new-carrier competition (Spirit 2020, Frontier 2022, Delta 2023), peaking in 2024.
 6. **Is the Caribbean's current share a record?** No — 18.6% is still about a point below 2000's 19.5%, though volume is more than double.
-7. **The lede asks whether the author is late to the party. What does the piece conclude?** Yes — the Aruba scene is a revival of the pre-2000 pattern, not a new trend.
+7. **Is Aruba's popularity new?** No — it's a comeback. Aruba was a major Boston market in 2000, lost that when the charter model collapsed, and has rebuilt to near its old share on more than double the volume.
 
 ## 7. Known soft spots (open as of adoption)
 
