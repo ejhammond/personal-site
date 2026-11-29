@@ -15,3 +15,20 @@
 .astryx-app-shell-header {
   position: static !important;
 }
+
+/**
+ * Short-page footer placement.
+ *
+ * In auto mode the page Layout inside the shell's main region is only
+ * as tall as its content, so on short pages the footer floats
+ * mid-screen with empty page background below it (the shell itself is
+ * min-height: 100dvh, but nothing stretches the Layout). Stretch the
+ * Layout to fill the viewport below the header: on short pages its
+ * footer lands at the bottom of the screen, and on long pages the
+ * content simply grows past the minimum. The header height comes from
+ * the shell's own measured variable (maintained in auto mode), with
+ * the current 64px header as the pre-hydration fallback.
+ */
+.astryx-layout-content > .astryx-layout {
+  min-height: calc(100dvh - var(--_app-shell-header-height, 64px));
+}
