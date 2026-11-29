@@ -408,8 +408,8 @@ const CHARTS: Record<LineKind, ChartSpec> = {
       {
         year: 2018,
         lines: ['2018: 721K'],
-        dx: -6,
-        dy: 36,
+        dx: -8,
+        dy: -36,
         anchor: 'end',
       },
       {
