@@ -1,8 +1,8 @@
 # Spec — "The Caribbean Comeback"
 
-The grading contract for this article. Graders (human or agent) work from this document and the article alone: intent, definitions, ground truth, and the checks live here, not in anyone's memory of the drafting process.
+The grading contract for this article. Graders (human or agent) work from this document and the article alone: intent, definitions, ground truth, and the checks live here, not in anyone's memory of the drafting process. The iteration loop: draft a change → run the gates (§5.1–5.3) → run the signals (§5.4–5.5) blind → accept the change only if all gates pass and the signals do not regress → log results and soft spots in §7. The author of a change never grades it.
 
-Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day.
+Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format follows `src/app/articles/SPEC-TEMPLATE.md`.
 
 ## 1. Intent
 
@@ -17,7 +17,7 @@ What a cold reader's two-sentence summary should amount to. The summary check (�
 
 > Boston's beach traffic is shifting from Florida to the Caribbean: Florida's share of Logan's beach traffic fell from 69% to 60.5% between 2018 and 2025 while the Caribbean's rose from 11% to 18.6%. It's a revival, not a new trend — the Caribbean held a fifth of the market in 2000, lost it when the travel-agency charter model collapsed after 9/11, and won it back as scheduled airlines rebuilt the routes from 2009; San Juan is the exception, booming on new-carrier competition instead of charter replacement.
 
-## 3. Definitions and data basis
+## 3. Facts, definitions, and ground truth
 
 Graders fact-check against these definitions, not their own assumptions.
 
