@@ -8,11 +8,11 @@ The standing grading method for every article on ayhota.com. It lives here once,
 - **The author of a change never grades it.** If you wrote or edited the text in front of you, hand the grading to a fresh judge.
 - Gates run first, in order (§1–§4). Signals (§5–§6) run only on versions that pass all gates.
 - Findings quote exact phrases. The report gives verdicts and evidence; it never rewrites the article. Editors and EJ act on the report.
-- New borderline items discovered while grading are proposed as additions to the spec's §7 (known soft spots); graders keep flagging §7 items until EJ rules on them.
+- New borderline items discovered while grading are proposed as additions to the spec's §8 (known soft spots); graders keep flagging §8 items until EJ rules on them.
 
 ## 1. Fact / claim checking — gate
 
-Build a **claim inventory**: every number, multiple, date, named event, and causal assertion in the text, including claims made by charts and their text alternatives. Check each against the spec's §3 (sources of record, definitions, known defects, conventions — grade against those definitions, not your own assumptions).
+Build a **claim inventory**: every number, multiple, date, named event, and causal assertion in the text, including claims made by charts and their text alternatives. Check each against the spec's §4 (sources of record, definitions, known defects, conventions — grade against those definitions, not your own assumptions).
 
 Verdict per claim: **supported** / **unsupported** / **overreads** (directionally right but reads stronger than the evidence — counts as unsupported).
 
@@ -20,7 +20,7 @@ Verdict per claim: **supported** / **unsupported** / **overreads** (directionall
 
 ## 2. Internal consistency — gate
 
-List every quantity that appears more than once — across prose, charts, captions, and text alternatives — and compare the values. Check every category label against the spec's §3 definitions (one bucket, one name, defined once). Check statements against each other for contradiction.
+List every quantity that appears more than once — across prose, charts, captions, and text alternatives — and compare the values. Check every category label against the spec's §4 definitions (one bucket, one name, defined once). Check statements against each other for contradiction.
 
 **Bar: no mismatches, no contradictions.**
 
@@ -37,9 +37,10 @@ List every quantity that appears more than once — across prose, charts, captio
 Walk the article's SPEC.md section by section and verify the writing adheres to it **directly** — not approximately, and not only where another check happens to look. Build an adherence checklist: one line per spec element, each with a verdict — **honored / violated / absent** — quoting the article for every non-honored item (or noting the absence).
 
 - **Spec §1 (intent):** every clause of the through-line is actually made by the article's argument. The lede poses the question §1 specifies and the closing delivers the payoff §1 specifies — flag it when the article answers a differently-framed question than the spec poses, even if the answer would satisfy both. The piece also matches §1's "what it is" and audience (a spec that calls for a light one-pager fails a text that reads as a technical brief).
-- **Spec §2 (intended summary):** every clause has a textual basis in the article — stated or unmistakably implied. A clause a reader could only learn from the spec itself is absent.
-- **Spec §3 (definitions):** buckets, terms, and anchors are used exactly as defined — no label doing double duty, no figure computed on a different basis than the spec's.
-- **Spec §4 (constraints) and STYLE.md:** length within the stated budget; every per-article must and must-not honored; STYLE.md's standing rules checked as a list, not by impression.
+- **Spec §2 (outline):** the article's structure follows the outline — every plot point present, in the outline's order, and nothing structural the outline doesn't call for. A missing beat is absent; an unlisted section is violated.
+- **Spec §3 (intended summary):** every clause has a textual basis in the article — stated or unmistakably implied. A clause a reader could only learn from the spec itself is absent.
+- **Spec §4 (definitions):** buckets, terms, and anchors are used exactly as defined — no label doing double duty, no figure computed on a different basis than the spec's.
+- **Spec §5 (constraints) and STYLE.md:** length within the stated budget; every per-article must and must-not honored; STYLE.md's standing rules checked as a list, not by impression.
 
 **Bar: no violated and no absent elements.**
 
@@ -49,14 +50,14 @@ Protocol, in this order:
 
 1. Read **only the article**. Do not open the spec yet.
 2. Write a two-sentence summary of the piece, in your own words.
-3. Answer the spec's §6 quiz from the article alone. (You may be given the questions without the answers at this stage.)
-4. Only then open the spec: score the quiz against §6's answers (score = fraction correct), and grade your summary against §2 clause by clause — which intended clauses survived, which are missing, and any claim you took away that §2 does not intend (a **distortion** — report it verbatim).
+3. Answer the spec's §7 quiz from the article alone. (You may be given the questions without the answers at this stage.)
+4. Only then open the spec: score the quiz against §7's answers (score = fraction correct), and grade your summary against §3 clause by clause — which intended clauses survived, which are missing, and any claim you took away that §3 does not intend (a **distortion** — report it verbatim).
 
 **Output: quiz score, clauses present / missing, distortions.**
 
 ## 6. Pairwise comparison — signal
 
-Two versions of the piece, labeled A and B with the assignment randomized per judgment, and no indication of which is newer. Judge against the spec's §1 (through-line, payoff), the spec's §4 (per-article constraints), and STYLE.md (standing voice): which version better lands the intended message, in the intended voice, at the intended length?
+Two versions of the piece, labeled A and B with the assignment randomized per judgment, and no indication of which is newer. Judge against the spec's §1 (through-line, payoff), the spec's §5 (per-article constraints), and STYLE.md (standing voice): which version better lands the intended message, in the intended voice, at the intended length?
 
 Run at least three independent judgments and report the split (e.g. 3–0, 2–1). A one-judgment margin is within the noise band and counts as a tie.
 
@@ -78,4 +79,4 @@ A change is accepted if and only if: all four gates pass on the new version, **a
 
 ## Reporting
 
-One report per grading run: per-check verdicts, the claim inventory, the adherence checklist, findings with exact quotes, signal scores, and proposed §7 additions. The §7 open-feedback list is reported in its own section, clearly marked advisory. File it where the spec's process says (default: alongside the article's working notes); EJ sees the verdicts and any gate failures.
+One report per grading run: per-check verdicts, the claim inventory, the adherence checklist, findings with exact quotes, signal scores, and proposed §8 additions. The §7 open-feedback list is reported in its own section, clearly marked advisory. File it where the spec's process says (default: alongside the article's working notes); EJ sees the verdicts and any gate failures.
