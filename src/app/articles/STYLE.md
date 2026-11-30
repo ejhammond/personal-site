@@ -18,6 +18,8 @@ The authoring rules that apply to all articles on ayhota.com, kept in one place 
 
 ## Editing rules
 
+- **Lead with relative figures.** Shares and multiples drive the point for a general audience; absolute counts appear only when the number itself is the story (e.g. "exactly 985 people"). (EJ, Nov 30, 2026.)
+
 - **Simplify by deleting** rather than annotating, glossing, or hedging in-line.
 - **Don't re-stack.** The closing lands the payoff or uses the numbers already given — it doesn't re-list stats the reader just read.
 - **When something is no longer relevant, remove it** — don't acknowledge the change, narrate the edit, or reference previous versions. This applies doubly to unpublished drafts: fix silently, no correction notes, no "previously this said" asides. The reader only ever sees the current version; it should read as if it was always written this way.
