@@ -46,9 +46,9 @@ export default function HomePage() {
             <VStack gap={2}>
               <Heading level={1}>EJ Hammond</Heading>
               <Text type="body" color="secondary">
-                Staff engineer at Meta, working on Astryx — an open-source
-                design system. This is my personal site: essays and notes,
-                plus the occasional tool.
+                Staff Engineer at Meta, working on{' '}
+                <Link href="https://astryx.atmeta.com">Astryx</Link> — an
+                open-source design system. Essays, notes, and mini-apps.
               </Text>
             </VStack>
             <VStack gap={4}>
