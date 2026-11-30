@@ -68,116 +68,20 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
           tags: [],
         },
       ],
-      subDirectories: ['/articles', '/dnd', '/finance', '/fitness'],
+      subDirectories: ['/articles', '/tools'],
     },
   ],
   [
-    '/fitness',
+    '/tools',
     {
-      path: '/fitness',
-      files: [],
-      subDirectories: ['/fitness/workouts'],
-      description: 'Log your workouts and track your sets and reps',
-    },
-  ],
-  [
-    '/fitness/workouts',
-    {
-      path: '/fitness/workouts',
+      path: '/tools',
       files: [
         {
-          path: '/fitness/workouts/page.tsx',
-          tags: ['page'],
-        },
-      ],
-      subDirectories: ['/fitness/workouts/[id]'],
-      description: 'Sign in to log and view your workouts',
-    },
-  ],
-  [
-    '/fitness/workouts/[id]',
-    {
-      path: '/fitness/workouts/[id]',
-      files: [
-        {
-          path: '/fitness/workouts/[id]/page.tsx',
+          path: '/tools/page.tsx',
           tags: ['page'],
         },
       ],
       subDirectories: [],
-    },
-  ],
-  [
-    '/finance',
-    {
-      path: '/finance',
-      files: [],
-      subDirectories: ['/finance/mortgages'],
-      description: 'Track your mortgages and amortization schedules',
-    },
-  ],
-  [
-    '/finance/mortgages',
-    {
-      path: '/finance/mortgages',
-      files: [
-        {
-          path: '/finance/mortgages/page.tsx',
-          tags: ['page'],
-        },
-      ],
-      subDirectories: ['/finance/mortgages/[id]'],
-      description: 'Sign in to view and track your mortgages',
-    },
-  ],
-  [
-    '/finance/mortgages/[id]',
-    {
-      path: '/finance/mortgages/[id]',
-      files: [
-        {
-          path: '/finance/mortgages/[id]/page.tsx',
-          tags: ['page'],
-        },
-      ],
-      subDirectories: [],
-    },
-  ],
-  [
-    '/dnd',
-    {
-      path: '/dnd',
-      files: [],
-      subDirectories: ['/dnd/d20', '/dnd/damage'],
-      description: 'D&D tools: roll-chance and damage calculators',
-    },
-  ],
-  [
-    '/dnd/damage',
-    {
-      path: '/dnd/damage',
-      files: [
-        {
-          path: '/dnd/damage/page.tsx',
-          tags: ['page'],
-        },
-      ],
-      subDirectories: [],
-      description: 'Average damage for an attack roll',
-    },
-  ],
-  [
-    '/dnd/d20',
-    {
-      path: '/dnd/d20',
-      files: [
-        {
-          path: '/dnd/d20/page.tsx',
-          tags: ['page'],
-        },
-      ],
-      subDirectories: [],
-      description: 'Chance to meet a DC',
     },
   ],
   [
