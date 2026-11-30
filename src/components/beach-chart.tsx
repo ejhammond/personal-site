@@ -326,7 +326,7 @@ const CHARTS: Record<LineKind, ChartSpec> = {
   share: {
     title: "The Caribbean's share of Boston's beach traffic, 2000–2025",
     ariaLabel:
-      'Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025, annotated with the events behind the inflections. The share falls from 19.5 percent in 2000 after 9/11 collapses the charter model, sags for a decade even as JetBlue starts building scheduled routes in 2006, bottoms at 11.2 percent in 2018 — the year Delta starts adding routes — then climbs to 18.6 percent in 2025.',
+      'Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025, annotated with the events behind the inflections. The share falls from 19.5 percent in 2000 after 9/11 collapses the charter model, sags for a decade even as JetBlue starts building scheduled routes in 2006 and American fully abandons San Juan in 2011, bottoms at 11.2 percent in 2018 — the year Delta starts adding routes — then climbs to 18.6 percent in 2025.',
     yMax: 25,
     yTicks: [0, 5, 10, 15, 20, 25],
     tickFormat: 'pct',
@@ -351,6 +351,13 @@ const CHARTS: Record<LineKind, ChartSpec> = {
         lines: ['2006: JetBlue starts', 'building the routes'],
         dx: 0,
         dy: 56,
+        anchor: 'middle',
+      },
+      {
+        year: 2011,
+        lines: ['2011: American fully', 'abandons San Juan'],
+        dx: 30,
+        dy: 80,
         anchor: 'middle',
       },
       {
