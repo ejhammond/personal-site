@@ -56,6 +56,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
           tags: [],
         },
         {
+          path: '/page.tsx',
+          tags: ['page'],
+        },
+        {
           path: '/root-providers.tsx',
           tags: [],
         },
@@ -101,6 +105,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
           path: '/articles/STYLE.md',
           tags: [],
         },
+        {
+          path: '/articles/page.tsx',
+          tags: ['page'],
+        },
       ],
       subDirectories: [
         '/articles/personal-finance',
@@ -142,6 +150,11 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
       description:
         "The Caribbean is taking Boston's beach traffic from Florida — 11% of it in 2018, 18.6% by 2025. The comeback is a story about charter planes, travel agencies, and the scheduled airlines that replaced them.",
       date: '2026-11-28',
+      article: {
+        title: 'The Caribbean Comeback',
+        author: 'EJ Hammond',
+        tags: ['travel'],
+      },
     },
   ],
   [
@@ -169,6 +182,11 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
       subDirectories: [],
       description: 'A pattern for creating responsive components',
       date: '2019-11-10',
+      article: {
+        title: 'Responsive React Components',
+        author: 'EJ Hammond',
+        tags: ['technology', 'javascript', 'react'],
+      },
     },
   ],
   [
@@ -208,6 +226,11 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
       subDirectories: ['/articles/redux/redux-minus-react/images'],
       description: 'A truly barebones intro to Redux',
       date: '2020-09-28',
+      article: {
+        title: 'Redux Minus React',
+        author: 'EJ Hammond',
+        tags: ['technology', 'javascript', 'redux'],
+      },
     },
   ],
   [
@@ -333,6 +356,11 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
       description:
         'Explores how React Redux helps to integrate Redux with React apps',
       date: '2020-09-30',
+      article: {
+        title: 'React Redux',
+        author: 'EJ Hammond',
+        tags: ['technology', 'javascript', 'react', 'redux'],
+      },
     },
   ],
   [
@@ -360,6 +388,11 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
       subDirectories: ['/articles/react-children/images'],
       description: 'Benefits of using the "children" prop in React',
       date: '2021-05-22',
+      article: {
+        title: 'React Children',
+        author: 'EJ Hammond',
+        tags: ['technology', 'javascript', 'react'],
+      },
     },
   ],
   [
@@ -401,6 +434,11 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
       description:
         "A personal finance guide for folks who don't have time for personal finance",
       date: '2024-02-13',
+      article: {
+        title: 'Personal finance for busy people',
+        author: 'EJ Hammond',
+        tags: ['finance'],
+      },
     },
   ],
   [

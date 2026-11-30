@@ -1,6 +1,12 @@
 #!/usr/bin/env ts-node
 
-import { Directory, FileTag, File, DirectoryIndex } from '@/types/directory';
+import {
+  Directory,
+  DirectoryArticle,
+  FileTag,
+  File,
+  DirectoryIndex,
+} from '@/types/directory';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -32,18 +38,12 @@ export function toFilePath(sitePath: SitePath): FilePath {
 // name like 'authors' or 'auth-backup' is not caught by '/auth'.
 const ignoredSegments = new Set(['__private__', 'auth']);
 
-// One-line descriptions for section/tool pages, shown on the directory
-// cards. Article directories get theirs from metadata.json instead (below).
+// One-line descriptions for section pages, shown where a section is
+// listed (the articles index). Article directories get theirs from
+// metadata.json instead (below).
 const directoryDescriptions: Record<string, string> = {
   '/articles': 'Essays and notes — topics vary',
   '/articles/redux': 'Articles about Redux',
-  '/dnd': 'D&D tools: roll-chance and damage calculators',
-  '/dnd/d20': 'Chance to meet a DC',
-  '/dnd/damage': 'Average damage for an attack roll',
-  '/finance': 'Track your mortgages and amortization schedules',
-  '/finance/mortgages': 'Sign in to view and track your mortgages',
-  '/fitness': 'Log your workouts and track your sets and reps',
-  '/fitness/workouts': 'Sign in to log and view your workouts',
 };
 
 async function readDirectory(sitePath: SitePath): Promise<Directory> {
@@ -102,17 +102,33 @@ async function readDirectory(sitePath: SitePath): Promise<Directory> {
   }
 
   // Article directories carry their description and date in metadata.json;
-  // section/tool pages use the static map above.
+  // section pages use the static map above. The full article metadata is
+  // kept on the entry so templates (home, articles index) can list real
+  // titles without re-reading the files.
   let description = directoryDescriptions[sitePath];
   let date: string | undefined;
+  let article: DirectoryArticle | undefined;
   if (files.some((f) => f.tags.has('article-meta'))) {
     const metadata = JSON.parse(
       await fs.readFile(path.join(filePath, ARTICLE_METADATA_FILENAME), {
         encoding: 'utf-8',
       }),
-    ) as { description?: string; date?: string };
+    ) as {
+      title?: string;
+      description?: string;
+      date?: string;
+      author?: string;
+      tags?: Array<string>;
+    };
     description = metadata.description ?? description;
     date = metadata.date;
+    if (metadata.title != null) {
+      article = {
+        title: metadata.title,
+        author: metadata.author ?? 'EJ Hammond',
+        tags: metadata.tags ?? [],
+      };
+    }
   }
 
   return {
@@ -121,6 +137,7 @@ async function readDirectory(sitePath: SitePath): Promise<Directory> {
     files,
     description,
     date,
+    article,
   };
 }
 

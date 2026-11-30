@@ -51,6 +51,41 @@ export const directoryIndex = hydrateDirectoryIndex(serializableDirectoryIndex);
       return;
     }
 
+    // A series folder (directly under /articles, holding two or more
+    // articles) gets no index page of its own: its URL redirects to the
+    // first part, and the articles navigate the series from inside
+    // (series index up front, next-part link at the end).
+    const parentPath = dir.path.split('/').slice(0, -1).join('/') || '/';
+    if (parentPath === '/articles') {
+      const parts = dir.subDirectories
+        .map((sub) => directoryIndex.get(sub))
+        .filter((sub) => sub?.article != null && sub?.date != null)
+        .toSorted((a, b) => (a?.date ?? '').localeCompare(b?.date ?? ''));
+      if (parts.length >= 2) {
+        const redirectContents = `
+/**
+ * THIS FILE IS GENERATED; DO NOT EDIT BY HAND
+ *
+ * script: scripts/gen-index.ts
+ * re-gen command: npm run gen
+ */
+
+import { redirect } from 'next/navigation';
+
+export default function Page() {
+  redirect('${parts[0]?.path}');
+}
+        `.trim();
+
+        await fs.writeFile(
+          path.join(toFilePath(dir.path), 'page.gen.tsx'),
+          redirectContents,
+          { encoding: 'utf-8' },
+        );
+        return;
+      }
+    }
+
     const fileContents = `
 /**
  * THIS FILE IS GENERATED; DO NOT EDIT BY HAND

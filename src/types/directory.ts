@@ -11,6 +11,11 @@ export type File = Readonly<{
   path: string;
   tags: ReadonlySet<FileTag>;
 }>;
+export type DirectoryArticle = Readonly<{
+  title: string;
+  author: string;
+  tags: ReadonlyArray<string>;
+}>;
 export type Directory = Readonly<{
   path: string;
   files: ReadonlyArray<File>;
@@ -20,6 +25,8 @@ export type Directory = Readonly<{
   // publish date (YYYY-MM-DD) from metadata.json.
   description?: string;
   date?: string;
+  // Full article metadata, present only on article directories.
+  article?: DirectoryArticle;
 }>;
 export type DirectoryIndex = ReadonlyMap<string, Directory>;
 
@@ -33,6 +40,7 @@ type SerializableDirectory = Readonly<{
   subDirectories: ReadonlyArray<string>;
   description?: string;
   date?: string;
+  article?: DirectoryArticle;
 }>;
 export type SerializableDirectoryIndex = ReadonlyArray<
   [string, SerializableDirectory]
@@ -52,6 +60,7 @@ export function serializeDirectoryIndex(index: DirectoryIndex): string {
       subDirectories: dir.subDirectories,
       description: dir.description,
       date: dir.date,
+      article: dir.article,
     },
   ]);
 
@@ -73,6 +82,7 @@ export function hydrateDirectoryIndex(
         subDirectories: dir.subDirectories,
         description: dir.description,
         date: dir.date,
+        article: dir.article,
       },
     ]),
   );

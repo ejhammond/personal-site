@@ -2,7 +2,11 @@
 
 import fs from 'fs/promises';
 import path from 'path';
-import { MDXArticleMetadata } from '@/types/mdx-article-metadata';
+import {
+  ArticleSeries,
+  MDXArticleMetadata,
+} from '@/types/mdx-article-metadata';
+import { makeHeading } from '../src/utils/string';
 import {
   APP_ROOT,
   ARTICLES_ROOT,
@@ -72,11 +76,57 @@ async function getMetadata(metadataFile: string): Promise<MDXArticleMetadata> {
   };
 }
 
+/**
+ * Groups the index's article directories by parent folder. A parent
+ * folder directly under /articles with two or more articles is a
+ * series; every part maps to the same ArticleSeries (parts ordered by
+ * date, first part first).
+ */
+function buildSeriesMap(
+  directoryIndex: DirectoryIndex,
+): Map<string, ArticleSeries> {
+  const byParent = new Map<
+    string,
+    Array<{ uriPath: string; title: string; date: string }>
+  >();
+  for (const dir of directoryIndex.values()) {
+    if (dir.article == null || dir.date == null) {
+      continue;
+    }
+    const parent = dir.path.split('/').slice(0, -1).join('/') || '/';
+    const parts = byParent.get(parent) ?? [];
+    parts.push({ uriPath: dir.path, title: dir.article.title, date: dir.date });
+    byParent.set(parent, parts);
+  }
+
+  const seriesMap = new Map<string, ArticleSeries>();
+  for (const [parent, parts] of byParent) {
+    if (parent === '/articles' || !parent.startsWith('/articles/')) {
+      continue;
+    }
+    if (parts.length < 2) {
+      continue;
+    }
+    const sorted = parts.toSorted((a, b) => a.date.localeCompare(b.date));
+    const series: ArticleSeries = {
+      title: makeHeading(parent.split('/').at(-1) ?? parent),
+      parts: sorted,
+    };
+    for (const part of sorted) {
+      seriesMap.set(part.uriPath, series);
+    }
+  }
+  return seriesMap;
+}
+
 async function genPage(
   contentFile: string,
   metadataFile: string,
+  series?: ArticleSeries,
 ): Promise<void> {
-  const metadata = await getMetadata(metadataFile);
+  const baseMetadata = await getMetadata(metadataFile);
+  const metadata: MDXArticleMetadata =
+    series == null ? baseMetadata : { ...baseMetadata, series };
 
   const p = path.parse(contentFile);
   const dir = p.dir;
@@ -168,6 +218,7 @@ export async function genArticles(
   // genIndexes would see no page file here and overwrite the article
   // page with a directory page.
   const updatedIndex = new Map(directoryIndex);
+  const seriesMap = buildSeriesMap(directoryIndex);
 
   await traverseDirectory(directoryIndex, async (dir) => {
     const contentFile = dir.files.find((file) =>
@@ -188,7 +239,11 @@ export async function genArticles(
       );
     }
 
-    await genPage(toFilePath(contentFile.path), toFilePath(metadataFile.path));
+    await genPage(
+      toFilePath(contentFile.path),
+      toFilePath(metadataFile.path),
+      seriesMap.get(dir.path),
+    );
 
     updatedIndex.set(dir.path, {
       ...dir,
