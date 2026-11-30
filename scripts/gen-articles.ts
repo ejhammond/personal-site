@@ -147,7 +147,11 @@ export default function Image() {
 }
   `.trim();
 
-  await fs.writeFile(path.resolve(dir, 'opengraph-image.gen.tsx'), ogImageContents, {
+  // NOTE: the standard filename (not opengraph-image.gen.tsx) is required —
+  // Vercel's deployment packaging does not route the .gen variant even
+  // though `next start` serves it. It is gitignored and cleaned by
+  // gen-clean like the other generated article files.
+  await fs.writeFile(path.resolve(dir, 'opengraph-image.tsx'), ogImageContents, {
     encoding: 'utf-8',
   });
 }
@@ -191,8 +195,8 @@ export async function genArticles(
           tags: new Set<FileTag>(['page', 'generated']),
         },
         {
-          path: `${dir.path}/opengraph-image.gen.tsx`,
-          tags: new Set<FileTag>(['generated']),
+          path: `${dir.path}/opengraph-image.tsx`,
+          tags: new Set<FileTag>([]),
         },
       ],
     });

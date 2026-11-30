@@ -36,6 +36,9 @@ next-env.d.ts
 
 # gen-articles
 *.gen.tsx
+# generated per-article OG images (standard filename required by Vercel);
+# the root src/app/opengraph-image.tsx is hand-written and stays tracked
+src/app/articles/**/opengraph-image.tsx
 
 # vscode
 .vscode
