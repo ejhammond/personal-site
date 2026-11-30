@@ -9,12 +9,12 @@ Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format
 - **What it is:** a light, informational, one-page essay for ayhota.com, written from Aruba. Personal observation (lots of visitors from MA) opens into federal flight data.
 - **Audience:** general readers, Boston-flavored. No assumed knowledge — any industry term the piece relies on (e.g. "charter") is explained in-line.
 - **Through-line (one sentence):** Florida owned Boston's beach traffic; the Caribbean's share collapsed when the travel-agency/charter model died after 9/11 and online booking replaced it; scheduled airlines (JetBlue, then Delta) rebuilt the routes from ~2009; San Juan is the exception, dropped by American Airlines and picked up again by others.
-- **The lede:** is Aruba becoming more popular? **The payoff:** yes — and it's an interesting comeback story, not a new arrival.
+- **The lede:** is Aruba the new go-to beach destination for MA? **The payoff:** yes — and it's an interesting comeback story, not a new arrival.
 
 ## 2. Outline
 
 1. **Lede (from Aruba):** a beach full of Massachusetts visitors prompts the question — is Aruba the new go-to beach destination for MA? The data pull (BTS T-100, every nonstop passenger out of Logan back to 2000) widens it: the whole Caribbean is surging, and Florida has nearly stopped growing.
-2. **The share shift:** from their low point of X% in Y year the Caribbean and Mexico now account for Z% beach trips. 
+2. **The share shift:** from their low point of 11% in 2018 the Caribbean and Mexico now account for 18.6% of beach trips.
 3. **The growth trend:** the entire industry is growing but the Caribbean and Mexico flights are growing much faster.
 4. **The fall before the rise:** Surprisingly, the Caribbean and Mexico actually had an even bigger share of flights in 2000 but the market collapsed in two key ways. Many destinations relied on charters booked through travel agencies which disappeared after 9/11 and never came back because of the availability of Internet booking. And American Airlines slowly reduced its flights to the most popular Caribbean location: San Juan. 
 5. **The rebuild:** the scheduled airlines replace the charter market and pick up what American abandoned. 
@@ -24,7 +24,7 @@ Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format
 
 What a cold reader's two-sentence summary should amount to. The summary check (JUDGE.md §5) grades against this text.
 
-> Boston's beach traffic is shifting from Florida to the Caribbean: Florida's share of Logan's beach traffic fell from 69% to 60.5% between 2018 and 2025 while the Caribbean's rose from 11% to 18.6%. It's a revival, not a new trend — the Caribbean held a fifth of the market in 2000, lost it when the travel-agency charter model collapsed after 9/11, and won it back as scheduled airlines rebuilt the routes from 2009, a comeback San Juan's long decline hid in the totals until 2018; San Juan is the exception, booming after it was dropped by American Airlines and picked up later by others.
+> Boston's beach traffic is shifting from Florida to the Caribbean: Florida's share of Logan's beach traffic fell from 69% to 60.5% between 2018 and 2025 while the Caribbean's rose from 11% to 18.6%. It's a revival, not a new trend — the Caribbean held a fifth of the market in 2000, lost it when the travel-agency charter model collapsed after 9/11, and won it back as scheduled airlines rebuilt the routes from 2009; San Juan is the exception, booming after it was dropped by American Airlines and picked up later by others.
 
 ## 4. Facts, definitions, and ground truth
 
@@ -36,14 +36,14 @@ Graders fact-check against these definitions, not their own assumptions.
 - **"The Caribbean" in share figures** = San Juan, Aruba, Cancún, Punta Cana, Santo Domingo (the five substantial markets) over that denominator. First mention in the article names the bucket "the Caribbean and Mexico" (Cancún is in it); later references say "the Caribbean" or "theirs."
 - **Traffic and growth figures** cover all eleven Caribbean destinations: the five above plus Bermuda, Nassau, Montego Bay, Providenciales, St. Thomas, St. Maarten.
 - **Known data defect:** Omni Air International's 2000 Boston–Aruba filing duplicates one month four times. Use the corrected figure (142,411) wherever 2000 Aruba or Caribbean totals are checked.
-- **Anchors:** destination growth is measured from 2009 (the region's post-charter bottom); share change is measured from 2018 (the share's trough). Charts: the growth chart (destination multiples since 2009) excludes San Juan; the two traffic charts show the eleven-destination total with San Juan (flat 2005–2018: 828,721 → 950,423) and without it (plateau ~430–445K/yr through 2008, then growth from 2009: 496,070 → 720,587 by 2018). San Juan's own masking figures: 394,744 (2005) → 229,836 (2018).
+- **Anchors:** destination growth is measured from 2009 (the region's post-charter bottom); share change is measured from 2018 (the share's trough). The growth chart (destination multiples since 2009) excludes San Juan — its mechanism differs (American's retrenchment, then a monopoly bust) and the text folds it into the fall and the rebuild. San Juan's key figures: 447,653 passengers (2000), 229,836 (2018 trough), 635,125 (2024 all-time high).
 - **Ground-truth figures graders may need:** in 2000, ~50% of the Caribbean's Boston passengers flew charters (service class L); to Aruba, Cancún, and Punta Cana the charter share was near-total; scheduled (class F) Boston–Aruba passengers in 2000 totaled exactly 985; Boston–San Juan departures were 2,135 in 2019 and 4,039 in 2024 (nearly double).
 
 ## 5. Constraints and voice
 
 Standing voice and constraint rules live in `src/app/articles/STYLE.md` and apply in full. What is unique to this piece:
 
-- **Length:** one page, roughly 800 words of prose. Charts carry detail so prose doesn't have to.
+- **Length:** one page, roughly 600 words of prose. Charts carry detail so prose doesn't have to.
 
 ## 6. Grading
 
@@ -52,12 +52,12 @@ Grading follows `src/app/articles/JUDGE.md` — the judge receives JUDGE.md, thi
 ## 7. Comprehension questions and answers
 
 1. **What changed between Florida and the Caribbean in Boston's beach traffic, and over what period?** Florida's share fell 69% → 60.5% (2018–2025); the Caribbean's rose 11% → 18.6%.
-2. **Since when has the Caribbean been growing, and roughly how fast vs. Florida?** Since 2009 — everywhere except San Juan. Ex-San Juan traffic grew almost every year from 2009 (plateau ~430–445K before; 721K by 2018); the combined total looks flat until 2018 only because San Juan's fall (395K → 230K) masked the growth. Big markets up 3–5.5× since 2009; Florida 1.9×, nearly all of it before 2020.
+2. **Since when has the Caribbean been growing, and roughly how fast vs. Florida?** Since 2009. Big markets up 3–5.5× since 2009; Florida 1.9×, nearly all of it before 2020.
 3. **Why did the Caribbean collapse after 2000?** Trips were agency-sold charter packages; 9/11 killed the agencies, online booking made the model obsolete, and almost no scheduled service existed underneath.
 4. **Why didn't Florida collapse the same way?** Its trips were always ordinary bookable scheduled flights — its sales model never broke.
 5. **Why is San Juan's story different?** Never a charter route — American's scheduled market. It fell via American's retrenchment/exit and Hurricane Maria, and boomed via new-carrier competition (Spirit 2020, Frontier 2022, Delta 2023), peaking in 2024.
 6. **Is the Caribbean's current share a record?** No — 18.6% is still about a point below 2000's 19.5%, though volume is more than double.
-7. **Is Aruba becoming more popular?** Yes — and it's a comeback story, not a new arrival: Aruba was a major Boston market in 2000, lost that when the charter model collapsed, and has rebuilt to near its old share on more than double the volume.
+7. **Is Aruba the new go-to beach destination for Massachusetts?** It's a comeback story, not a new arrival: Aruba was a major Boston market in 2000, lost that when the charter model collapsed, and has since rebuilt to more than double its 2000 traffic.
 
 ## 8. Known soft spots (open as of adoption)
 
