@@ -360,7 +360,7 @@ const CHARTS: Record<LineKind, ChartSpec> = {
   'share-events': {
     title: 'The turning points behind the fall and the return',
     ariaLabel:
-      'Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025, annotated with the events behind the inflections. The share falls from 19.5 percent in 2000 after 9/11 collapses the charter model, sags for a decade even as JetBlue starts building scheduled routes in 2006 and American fully abandons San Juan in 2011, bottoms at 11.2 percent in 2018 — the year Delta starts adding routes — then climbs to 18.6 percent in 2025.',
+      'Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025, annotated with the events behind the inflections. The share falls from 19.5 percent in 2000 after 9/11 collapses the charter model, sags for a decade even as JetBlue starts building scheduled routes in 2006 and American fully abandons San Juan in 2011, bottoms at 11.2 percent in 2018 — the year Delta starts adding routes — bumps up in 2020 during COVID, then climbs to 18.6 percent in 2025.',
     yMax: 25,
     yTicks: [0, 5, 10, 15, 20, 25],
     tickFormat: 'pct',
@@ -399,6 +399,13 @@ const CHARTS: Record<LineKind, ChartSpec> = {
         lines: ['2018: the low, 11.2%', 'Delta starts adding routes'],
         dx: 0,
         dy: 38,
+        anchor: 'middle',
+      },
+      {
+        year: 2020,
+        lines: ['2020: COVID'],
+        dx: 0,
+        dy: -16,
         anchor: 'middle',
       },
       {
