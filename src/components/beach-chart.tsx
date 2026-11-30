@@ -188,6 +188,11 @@ type ChartSpec = Readonly<{
   rightMargin?: number;
   /** Render end labels in a column right of the plot, anchored start. */
   labelColumn?: boolean;
+  /** Dashed horizontal reference line at this y value, with an optional
+   *  short label centered on referenceLabelYear. */
+  referenceY?: number;
+  referenceLabel?: string;
+  referenceLabelYear?: number;
 }>;
 
 type LineKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares' | 'traffic' | 'traffic-ex-sju';
@@ -331,6 +336,9 @@ const CHARTS: Record<LineKind, ChartSpec> = {
     yTicks: [0, 5, 10, 15, 20, 25],
     tickFormat: 'pct',
     series: [{ data: CB_SHARE, color: ORANGE }],
+    referenceY: 19.5,
+    referenceLabel: '2000 level',
+    referenceLabelYear: 2019,
     annotations: [
       {
         year: 2000,
@@ -818,6 +826,28 @@ export function BeachChart({
             )}
           </g>
         ))}
+        {spec.referenceY != null && (
+          <line
+            x1={M.left}
+            x2={W - M.right}
+            y1={y(spec.referenceY)}
+            y2={y(spec.referenceY)}
+            stroke={MUTED}
+            strokeWidth={1}
+            strokeDasharray="5 4"
+          />
+        )}
+        {spec.referenceY != null && spec.referenceLabel && spec.referenceLabelYear != null && (
+          <text
+            x={x(spec.referenceLabelYear)}
+            y={y(spec.referenceY) - 8}
+            fontSize={12.5}
+            fill={MUTED}
+            textAnchor="middle"
+          >
+            {spec.referenceLabel}
+          </text>
+        )}
         {spec.annotations.map((a, i) =>
           renderLabel(a, spec.series[a.seriesIdx ?? 0].data, `a${i}`, false),
         )}
