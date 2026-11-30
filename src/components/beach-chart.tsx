@@ -356,8 +356,8 @@ const CHARTS: Record<LineKind, ChartSpec> = {
       {
         year: 2011,
         lines: ['2011: American fully', 'abandons San Juan'],
-        dx: 30,
-        dy: 80,
+        dx: -4,
+        dy: 100,
         anchor: 'middle',
       },
       {
