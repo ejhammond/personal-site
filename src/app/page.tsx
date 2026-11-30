@@ -7,7 +7,7 @@ import { VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
 
 export const metadata = {
-  description: 'Essays and notes by EJ Hammond.',
+  description: 'Essays, notes, and mini-apps.',
 };
 
 const LATEST_COUNT = 5;
