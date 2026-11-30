@@ -59,11 +59,9 @@ Grading follows `src/app/articles/JUDGE.md` — the judge receives JUDGE.md, thi
 6. **Is the Caribbean's current share a record?** No — 18.6% is still about a point below 2000's 19.5%, though volume is more than double.
 7. **Is Aruba the new go-to beach destination for Massachusetts?** It's a comeback story, not a new arrival: Aruba was a major Boston market in 2000, lost that when the charter model collapsed, and has since rebuilt to more than double its 2000 traffic.
 
-## 8. Known soft spots (open as of adoption)
+## 8. Known soft spots
 
-From the first claim-check run against this spec (19 of 21 quantitative claims verify exactly):
+From the first claim-check run against this spec (19 of 21 quantitative claims verify exactly). **Both items were closed as moot on Nov 29, 2026 (EJ): the six-beat rewrite removed both sentences from the article.** If either phrasing returns in a future draft, graders should flag it again.
 
-1. *"The Caribbean's traffic bottomed out in 2009"* — the trough was a flat 2002–2008 plateau (ex-San Juan ~428–445K/yr); 2009 is the first growth year, and the all-destination total bottomed in 2011–12. Precise version: "the slide ended around 2009."
-2. *"Share sagged into the low teens for over a decade"* — the series runs 11.2–16.0% (median ~13%); fits most years, 2010 is an outlier. Defensible, borderline.
-
-Graders should keep flagging these until EJ rules on them.
+1. *"The Caribbean's traffic bottomed out in 2009"* — the trough was a flat 2002–2008 plateau (ex-San Juan ~428–445K/yr); 2009 is the first growth year, and the all-destination total bottomed in 2011–12. Precise version: "the slide ended around 2009." **Closed — the claim no longer appears.**
+2. *"Share sagged into the low teens for over a decade"* — the series runs 11.2–16.0% (median ~13%); fits most years, 2010 is an outlier. Defensible, borderline. **Closed — the claim no longer appears.**
