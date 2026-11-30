@@ -7,7 +7,7 @@ import { VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
 
 export const metadata = {
-  description: 'Essays and notes by EJ Hammond — topics vary.',
+  description: 'Essays and notes by EJ Hammond.',
 };
 
 const LATEST_COUNT = 5;
@@ -59,8 +59,8 @@ export default function HomePage() {
             <VStack gap={4}>
               <Heading level={2}>Tools</Heading>
               <Text type="body" color="secondary">
-                Small utilities I build for myself — some public, some
-                behind a login.
+                Interactive mini-apps — some public, some behind a
+                login.
               </Text>
               <Link href="/tools">Browse tools</Link>
             </VStack>

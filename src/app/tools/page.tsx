@@ -5,7 +5,7 @@ import { Heading, Text } from '@astryxdesign/core/Text';
 
 export const metadata = {
   title: 'Tools',
-  description: 'Small tools and utilities by EJ Hammond.',
+  description: 'Interactive mini-apps by EJ Hammond.',
 };
 
 /**
@@ -28,8 +28,8 @@ export default function ToolsPage() {
           <VStack gap={4}>
             <Heading level={1}>Tools</Heading>
             <Text type="supporting" color="secondary">
-              Nothing here yet. Small utilities live here as I build them —
-              some public, some behind a login.
+              Nothing here yet. Interactive mini-apps live here as I build
+              them — some public, some behind a login.
             </Text>
           </VStack>
         </LayoutContent>

@@ -86,6 +86,7 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         },
       ],
       subDirectories: [],
+      description: 'Interactive mini-apps',
     },
   ],
   [
@@ -117,7 +118,7 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         '/articles/responsive-react-components',
         '/articles/the-caribbean-comeback',
       ],
-      description: 'Essays and notes — topics vary',
+      description: 'Essays and notes',
     },
   ],
   [

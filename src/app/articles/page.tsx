@@ -4,11 +4,11 @@ import { directoryIndex } from '@/templates/directory-index.gen';
 import { makeHeading } from '@/utils/string';
 import { Layout, LayoutContent, LayoutFooter } from '@astryxdesign/core/Layout';
 import { VStack } from '@astryxdesign/core/Stack';
-import { Heading, Text } from '@astryxdesign/core/Text';
+import { Heading } from '@astryxdesign/core/Text';
 
 export const metadata = {
   title: 'Articles',
-  description: 'Essays and notes — topics vary.',
+  description: 'Essays and notes by EJ Hammond.',
 };
 
 /**
@@ -80,12 +80,7 @@ export default function ArticlesPage() {
       content={
         <LayoutContent padding={8}>
           <VStack gap={6}>
-            <VStack gap={2}>
-              <Heading level={1}>Articles</Heading>
-              <Text type="supporting" color="secondary">
-                Essays and notes — topics vary.
-              </Text>
-            </VStack>
+            <Heading level={1}>Articles</Heading>
             <ArticleList items={articleIndexItems()} />
           </VStack>
         </LayoutContent>

@@ -42,7 +42,8 @@ const ignoredSegments = new Set(['__private__', 'auth']);
 // listed (the articles index). Article directories get theirs from
 // metadata.json instead (below).
 const directoryDescriptions: Record<string, string> = {
-  '/articles': 'Essays and notes — topics vary',
+  '/articles': 'Essays and notes',
+  '/tools': 'Interactive mini-apps',
   '/articles/redux': 'Articles about Redux',
 };
 

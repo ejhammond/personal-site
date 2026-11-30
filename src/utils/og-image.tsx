@@ -162,7 +162,7 @@ export function siteOgImage() {
           Ayhota
         </div>
         <div style={{ display: 'flex', fontSize: 34, color: MUTED }}>
-          Essays and notes by EJ Hammond — topics vary.
+          Essays and notes by EJ Hammond.
         </div>
       </div>
       <div

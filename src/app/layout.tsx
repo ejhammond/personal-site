@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: 'Ayhota',
     template: '%s | Ayhota',
   },
-  description: 'Essays and notes by EJ Hammond — topics vary.',
+  description: 'Essays and notes by EJ Hammond.',
   applicationName: 'Ayhota',
   openGraph: {
     siteName: 'Ayhota',
