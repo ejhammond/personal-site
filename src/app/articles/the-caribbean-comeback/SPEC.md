@@ -13,16 +13,12 @@ Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format
 
 ## 2. Outline
 
-1. **Lede (from Aruba):** a beach full of Massachusetts visitors prompts the question — is Aruba becoming more popular? The data pull (BTS T-100, every nonstop passenger out of Logan back to 2000) widens it: the whole Caribbean is surging, and Florida has nearly stopped growing.
-2. **The share shift:** 2018 → 2025 — Florida 69% → 60.5% of Logan's beach traffic; the Caribbean and Mexico 11% → 18.6%.
-3. **The longer build (growth chart):** the growth runs from 2009, not 2018 — Punta Cana and Santo Domingo up more than fivefold, Cancún nearly fourfold, Aruba threefold; Florida's 1.9× came almost all before 2020 (record 2024, slipped 2025) while the Caribbean sets a new record every year since 2022.
-4. **The puzzle (traffic chart, San Juan in):** add it all up, though, and the Caribbean's total barely moves for over a decade — 828,721 passengers in 2005, 950,423 in 2018. JetBlue had been adding Caribbean flights since the mid-2000s. So why is the line flat until 2018?
-5. **The reveal (traffic chart, San Juan out):** one market was hiding the growth. Without San Juan, the Caribbean climbs almost every year from 2009 — off a flat plateau of ~430–445K a year through 2008, to 720,587 by 2018 (+66% from 2005) — while San Juan itself fell 394,744 → 229,836, canceling it out. San Juan is a different beast; its story is told last.
-6. **"So what's going on here?" — the old world:** in 2000 the Caribbean already held 19.5% of the beach traffic. Trips were agency-sold charter packages — half the Caribbean's passengers on charters, near-total to Aruba, Cancún, and Punta Cana, and exactly 985 scheduled Boston–Aruba passengers in all of 2000.
-7. **The collapse:** 9/11 kills the travel agencies; online booking is why the model never returns. Florida is immune — its trips were always ordinary bookable flights. The Caribbean's share sags into the low teens for over a decade.
-8. **The rebuild:** JetBlue builds the routes from the mid-2000s, Delta follows much later — the scheduled airlines replace the charter market. That is the 2009 growth from beat 5, the growth San Juan spent a decade hiding.
-9. **"San Juan is a different story" (San Juan chart):** never a charter route — American's scheduled market (448K in 2000). Retrenchment and exit ~2011, a JetBlue plateau, Maria knocks it to 230K in 2018; then Spirit (2020), Frontier (2022), and Delta (2023) bust the monopoly — departures nearly double, all-time high 635K in 2024. Domestic ease: no passport, no currency exchange.
-10. **Close / payoff:** the share has climbed back to 18.6%, within a point of its 2000 mark, on more than double the volume — yes, Aruba is becoming more popular, and it's a comeback, not a new arrival.
+1. **Lede (from Aruba):** a beach full of Massachusetts visitors prompts the question — is Aruba the new go-to beach destination for MA? The data pull (BTS T-100, every nonstop passenger out of Logan back to 2000) widens it: the whole Caribbean is surging, and Florida has nearly stopped growing.
+2. **The share shift:** from their low point of X% in Y year the Caribbean and Mexico now account for Z% beach trips. 
+3. **The growth trend:** the entire industry is growing but the Caribbean and Mexico flights are growing much faster.
+4. **The fall before the rise:** Surprisingly, the Caribbean and Mexico actually had an even bigger share of flights in 2000 but the market collapsed in two key ways. Many destinations relied on charters booked through travel agencies which disappeared after 9/11 and never came back because of the availability of Internet booking. And American Airlines slowly reduced its flights to the most popular Caribbean location: San Juan. 
+5. **The rebuild:** the scheduled airlines replace the charter market and pick up what American abandoned. 
+6. **Close / payoff:** the share has climbed back to 18.6%, within a point of its 2000 mark, but with higher volume and shows no signs of slowing down. 
 
 ## 3. Intended summary
 
