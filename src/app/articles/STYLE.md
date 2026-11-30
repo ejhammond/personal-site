@@ -10,8 +10,8 @@ The authoring rules that apply to all articles on ayhota.com, kept in one place 
 
 ## Voice
 
-- Direct, dry, plainspoken — and conversational. EJ's voice includes his own idioms and flourishes ("the tides are changing," "rock bottom," "return to glory," "as far back as anyone can remember," "fortunately for us"). Wording in the author's own hand *is* the voice, not a violation of it (EJ, Nov 30, 2026).
-- The stock-phrase rule binds the writer, not the author: Victor's drafts avoid stock phrases, throat-clearing superlatives, and filler intensifiers by default. But when EJ writes or keeps a phrase, it stands — judges do not flag author-chosen wording as a style violation. An idiom may still be noted in open feedback (advisory only, JUDGE.md §7), never as a gate failure.
+- Conversational and approachable. Direct and plainspoken, but written the way a person talks — the author's own idioms and flourishes are the voice, not violations of it (EJ, Nov 30, 2026).
+- The stock-phrase rule binds the writer, not the author: Victor's drafts avoid stock phrases, throat-clearing superlatives, and filler intensifiers by default. But when EJ writes or keeps a phrase, it stands — judges do not flag author-chosen wording as a style violation. It may still be noted in open feedback (advisory only, JUDGE.md §7), never as a gate failure.
 - **Name the mechanism instead of gesturing at it.** "Sold the modern way" tells the reader nothing — say what actually happened, or cut the phrase.
 - **Local references don't travel.** A reference only a local audience gets (Patriots' Day) is deleted or replaced with the universal version — never left unexplained for a general reader.
 - Struck openers and phrases (add here as EJ strikes them): "zoom out…" as a section opener.
