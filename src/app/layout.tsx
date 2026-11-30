@@ -78,7 +78,7 @@ export default async function RootLayout({
                   startContent={
                     <>
                       <TopNavItem label="Articles" href="/articles" />
-                      <TopNavItem label="Tools" href="/tools" />
+                      <TopNavItem label="Apps" href="/apps" />
                     </>
                   }
                   endContent={

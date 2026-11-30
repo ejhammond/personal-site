@@ -58,7 +58,7 @@ export function DirectoryTemplate() {
               <Heading level={1}>{title}</Heading>
               {isRoot && (
                 <Text type="supporting" color="secondary">
-                  Essays, tools, and trackers by EJ Hammond.
+                  Essays and apps by EJ Hammond.
                 </Text>
               )}
               {!isRoot && (

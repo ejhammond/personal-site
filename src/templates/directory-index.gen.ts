@@ -72,21 +72,7 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
           tags: [],
         },
       ],
-      subDirectories: ['/articles', '/tools'],
-    },
-  ],
-  [
-    '/tools',
-    {
-      path: '/tools',
-      files: [
-        {
-          path: '/tools/page.tsx',
-          tags: ['page'],
-        },
-      ],
-      subDirectories: [],
-      description: 'Interactive mini-apps',
+      subDirectories: ['/apps', '/articles'],
     },
   ],
   [
@@ -469,6 +455,20 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         },
       ],
       subDirectories: [],
+    },
+  ],
+  [
+    '/apps',
+    {
+      path: '/apps',
+      files: [
+        {
+          path: '/apps/page.tsx',
+          tags: ['page'],
+        },
+      ],
+      subDirectories: [],
+      description: 'Interactive mini-apps',
     },
   ],
 ];

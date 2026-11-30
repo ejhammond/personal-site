@@ -26,7 +26,7 @@ function latestArticles(): Array<ArticleListItemData> {
 }
 
 /**
- * Home: identity, the latest articles, and the tools section. The
+ * Home: identity, the latest articles, and the apps section. The
  * article data comes from the generated directory index (article
  * metadata.json files), so new articles appear here on the next gen.
  */
@@ -57,12 +57,12 @@ export default function HomePage() {
               <Link href="/articles">All articles</Link>
             </VStack>
             <VStack gap={4}>
-              <Heading level={2}>Tools</Heading>
+              <Heading level={2}>Apps</Heading>
               <Text type="body" color="secondary">
                 Interactive mini-apps — some public, some behind a
                 login.
               </Text>
-              <Link href="/tools">Browse tools</Link>
+              <Link href="/apps">Browse apps</Link>
             </VStack>
           </VStack>
         </LayoutContent>

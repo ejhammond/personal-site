@@ -4,16 +4,16 @@ import { VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
 
 export const metadata = {
-  title: 'Tools',
+  title: 'Apps',
   description: 'Interactive mini-apps by EJ Hammond.',
 };
 
 /**
- * The tools index. Hand-written (not generated) — new tools register here
- * as they are built. Some tools are public, some are auth-gated; the
+ * The apps index. Hand-written (not generated) — new apps register here
+ * as they are built. Some apps are public, some are auth-gated; the
  * Supabase auth stack in src/supabase + src/app/auth is the gate.
  */
-export default function ToolsPage() {
+export default function AppsPage() {
   return (
     <Layout
       height="fill"
@@ -26,7 +26,7 @@ export default function ToolsPage() {
       content={
         <LayoutContent padding={8}>
           <VStack gap={4}>
-            <Heading level={1}>Tools</Heading>
+            <Heading level={1}>Apps</Heading>
             <Text type="supporting" color="secondary">
               Nothing here yet. Interactive mini-apps live here as I build
               them — some public, some behind a login.

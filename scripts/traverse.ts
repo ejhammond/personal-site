@@ -43,7 +43,7 @@ const ignoredSegments = new Set(['__private__', 'auth']);
 // metadata.json instead (below).
 const directoryDescriptions: Record<string, string> = {
   '/articles': 'Essays and notes',
-  '/tools': 'Interactive mini-apps',
+  '/apps': 'Interactive mini-apps',
   '/articles/redux': 'Articles about Redux',
 };
 
