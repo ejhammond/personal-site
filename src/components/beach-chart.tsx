@@ -195,7 +195,7 @@ type ChartSpec = Readonly<{
   referenceLabelYear?: number;
 }>;
 
-type LineKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'fares' | 'traffic' | 'traffic-ex-sju';
+type LineKind = 'florida' | 'aruba' | 'san-juan' | 'share' | 'share-events' | 'fares' | 'traffic' | 'traffic-ex-sju';
 type ChartKind = LineKind | 'composition' | 'growth';
 
 const CHARTS: Record<LineKind, ChartSpec> = {
@@ -331,7 +331,7 @@ const CHARTS: Record<LineKind, ChartSpec> = {
   share: {
     title: "The Caribbean's share of Boston's beach traffic, 2000–2025",
     ariaLabel:
-      'Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025, annotated with the events behind the inflections. The share falls from 19.5 percent in 2000 after 9/11 collapses the charter model, sags for a decade even as JetBlue starts building scheduled routes in 2006 and American fully abandons San Juan in 2011, bottoms at 11.2 percent in 2018 — the year Delta starts adding routes — then climbs to 18.6 percent in 2025.',
+      "Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025, with a dashed line at the 2000 level of 19.5 percent. The share falls away after 2000, sags for a decade, bottoms in 2018, and climbs back to 18.6 percent in 2025 — still just under the 2000 line.",
     yMax: 25,
     yTicks: [0, 5, 10, 15, 20, 25],
     tickFormat: 'pct',
@@ -339,6 +339,32 @@ const CHARTS: Record<LineKind, ChartSpec> = {
     referenceY: 19.5,
     referenceLabel: '2000 level',
     referenceLabelYear: 2019,
+    annotations: [
+      {
+        year: 2000,
+        lines: ['2000: 19.5%'],
+        dx: 10,
+        dy: -14,
+        anchor: 'start',
+      },
+      {
+        year: 2025,
+        lines: ['2025: 18.6%'],
+        dx: -4,
+        dy: -16,
+        anchor: 'end',
+      },
+    ],
+    notes: [],
+  },
+  'share-events': {
+    title: 'The turning points behind the fall and the return',
+    ariaLabel:
+      'Line chart of the Caribbean and Mexico share of all Boston Logan beach traffic, 2000 to 2025, annotated with the events behind the inflections. The share falls from 19.5 percent in 2000 after 9/11 collapses the charter model, sags for a decade even as JetBlue starts building scheduled routes in 2006 and American fully abandons San Juan in 2011, bottoms at 11.2 percent in 2018 — the year Delta starts adding routes — then climbs to 18.6 percent in 2025.',
+    yMax: 25,
+    yTicks: [0, 5, 10, 15, 20, 25],
+    tickFormat: 'pct',
+    series: [{ data: CB_SHARE, color: ORANGE }],
     annotations: [
       {
         year: 2000,
