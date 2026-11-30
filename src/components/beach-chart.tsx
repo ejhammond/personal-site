@@ -832,7 +832,7 @@ export function BeachChart({
             x2={W - M.right}
             y1={y(spec.referenceY)}
             y2={y(spec.referenceY)}
-            stroke={MUTED}
+            stroke={GRAY}
             strokeWidth={1}
             strokeDasharray="5 4"
           />
@@ -842,7 +842,7 @@ export function BeachChart({
             x={x(spec.referenceLabelYear)}
             y={y(spec.referenceY) - 8}
             fontSize={12.5}
-            fill={MUTED}
+            fill={GRAY}
             textAnchor="middle"
           >
             {spec.referenceLabel}
