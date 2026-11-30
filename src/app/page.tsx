@@ -1,9 +1,11 @@
 import { SiteFooter } from '@/app/site-footer';
 import { ArticleList, ArticleListItemData } from '@/components/article-list';
+import profileImage from '@/images/profile-pic.jpeg';
 import { directoryIndex } from '@/templates/directory-index.gen';
+import { Avatar } from '@astryxdesign/core/Avatar';
 import { Layout, LayoutContent, LayoutFooter } from '@astryxdesign/core/Layout';
 import { Link } from '@astryxdesign/core/Link';
-import { VStack } from '@astryxdesign/core/Stack';
+import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Heading, Text } from '@astryxdesign/core/Text';
 
 export const metadata = {
@@ -43,14 +45,23 @@ export default function HomePage() {
       content={
         <LayoutContent padding={8}>
           <VStack gap={10}>
-            <VStack gap={2}>
-              <Heading level={1}>EJ Hammond</Heading>
-              <Text type="body" color="secondary">
-                Staff Engineer at Meta, working on{' '}
-                <Link href="https://astryx.atmeta.com">Astryx</Link> — an
-                open-source design system. Essays, notes, and mini-apps.
-              </Text>
-            </VStack>
+            <HStack gap={4} vAlign="start">
+              <Avatar
+                src={profileImage.src}
+                name="EJ Hammond"
+                alt="EJ Hammond profile"
+                size={64}
+              />
+              <VStack gap={2}>
+                <Heading level={1}>EJ Hammond</Heading>
+                <Text type="body" color="secondary">
+                  Staff Engineer at Meta, working on{' '}
+                  <Link href="https://astryx.atmeta.com">Astryx</Link> — an
+                  open-source design system. This is my personal site:
+                  essays, notes, and mini-apps.
+                </Text>
+              </VStack>
+            </HStack>
             <VStack gap={4}>
               <Heading level={2}>Latest articles</Heading>
               <ArticleList items={latestArticles()} showDescriptions={false} />
