@@ -175,7 +175,7 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         '/articles/redux',
         '/articles/responsive-react-components',
       ],
-      description: 'Essays on React, TypeScript, and personal finance',
+      description: 'Essays and notes — topics vary',
     },
   ],
   [

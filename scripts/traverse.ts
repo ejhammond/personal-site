@@ -35,7 +35,7 @@ const ignoredSegments = new Set(['__private__', 'auth']);
 // One-line descriptions for section/tool pages, shown on the directory
 // cards. Article directories get theirs from metadata.json instead (below).
 const directoryDescriptions: Record<string, string> = {
-  '/articles': 'Essays on React, TypeScript, and personal finance',
+  '/articles': 'Essays and notes — topics vary',
   '/articles/redux': 'Articles about Redux',
   '/dnd': 'D&D tools: roll-chance and damage calculators',
   '/dnd/d20': 'Chance to meet a DC',
