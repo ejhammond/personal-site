@@ -90,9 +90,28 @@ async function genPage(
  */
 
 import { MDXTemplate } from '@/templates/mdx-template';
+import type { Metadata } from 'next';
 import Content from './${p.name}${p.ext}';
 
 const meta = ${JSON.stringify(metadata, null, 2)};
+
+export const metadata: Metadata = {
+  title: meta.title,
+  description: meta.description,
+  openGraph: {
+    title: meta.title,
+    description: meta.description,
+    type: 'article',
+    publishedTime: meta.date,
+    authors: [meta.author],
+    url: meta.uriPath,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: meta.title,
+    description: meta.description,
+  },
+};
 
 export default function Page() {
   return (
@@ -104,6 +123,31 @@ export default function Page() {
   `.trim();
 
   await fs.writeFile(path.resolve(dir, 'page.gen.tsx'), fileContents, {
+    encoding: 'utf-8',
+  });
+
+  const ogImageContents = `
+/**
+ * THIS FILE IS GENERATED; DO NOT EDIT BY HAND
+ *
+ * script: scripts/gen-articles.ts
+ * re-gen command: npm run gen
+ */
+
+import { articleOgImage } from '@/utils/og-image';
+
+const meta = ${JSON.stringify(metadata, null, 2)};
+
+export const size = { width: 1200, height: 630 };
+export const contentType = 'image/png';
+export const alt = ${JSON.stringify(metadata.title)};
+
+export default function Image() {
+  return articleOgImage({ title: meta.title, date: meta.date });
+}
+  `.trim();
+
+  await fs.writeFile(path.resolve(dir, 'opengraph-image.gen.tsx'), ogImageContents, {
     encoding: 'utf-8',
   });
 }
@@ -145,6 +189,10 @@ export async function genArticles(
         {
           path: `${dir.path}/page.gen.tsx`,
           tags: new Set<FileTag>(['page', 'generated']),
+        },
+        {
+          path: `${dir.path}/opengraph-image.gen.tsx`,
+          tags: new Set<FileTag>(['generated']),
         },
       ],
     });

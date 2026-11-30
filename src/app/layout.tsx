@@ -17,8 +17,21 @@ import { RootProviders } from './root-providers';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 export const metadata: Metadata = {
-  title: 'Ayhota',
+  metadataBase: new URL('https://ayhota.com'),
+  title: {
+    default: 'Ayhota',
+    template: '%s | Ayhota',
+  },
+  description: 'Essays and notes by EJ Hammond — topics vary.',
   applicationName: 'Ayhota',
+  openGraph: {
+    siteName: 'Ayhota',
+    type: 'website',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
   other: {
     'apple-mobile-web-app-title': 'Ayhota',
   },

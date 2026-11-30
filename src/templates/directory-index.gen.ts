@@ -20,6 +20,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
           tags: [],
         },
         {
+          path: '/app-shell.css',
+          tags: [],
+        },
+        {
           path: '/apple-icon.png',
           tags: [],
         },
@@ -29,6 +33,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         },
         {
           path: '/favicon.ico',
+          tags: [],
+        },
+        {
+          path: '/fonts.css',
           tags: [],
         },
         {
@@ -44,11 +52,19 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
           tags: [],
         },
         {
+          path: '/opengraph-image.tsx',
+          tags: [],
+        },
+        {
           path: '/root-providers.tsx',
           tags: [],
         },
         {
           path: '/site-footer.tsx',
+          tags: [],
+        },
+        {
+          path: '/top-nav.css',
           tags: [],
         },
       ],
@@ -168,14 +184,60 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
     '/articles',
     {
       path: '/articles',
-      files: [],
+      files: [
+        {
+          path: '/articles/JUDGE.md',
+          tags: [],
+        },
+        {
+          path: '/articles/SPEC-TEMPLATE.md',
+          tags: [],
+        },
+        {
+          path: '/articles/STYLE.md',
+          tags: [],
+        },
+      ],
       subDirectories: [
         '/articles/personal-finance',
         '/articles/react-children',
         '/articles/redux',
         '/articles/responsive-react-components',
+        '/articles/the-caribbean-comeback',
       ],
       description: 'Essays and notes — topics vary',
+    },
+  ],
+  [
+    '/articles/the-caribbean-comeback',
+    {
+      path: '/articles/the-caribbean-comeback',
+      files: [
+        {
+          path: '/articles/the-caribbean-comeback/SPEC.md',
+          tags: [],
+        },
+        {
+          path: '/articles/the-caribbean-comeback/content.mdx',
+          tags: ['article-content'],
+        },
+        {
+          path: '/articles/the-caribbean-comeback/metadata.json',
+          tags: ['article-meta'],
+        },
+        {
+          path: '/articles/the-caribbean-comeback/page.gen.tsx',
+          tags: ['page', 'generated'],
+        },
+        {
+          path: '/articles/the-caribbean-comeback/opengraph-image.gen.tsx',
+          tags: ['generated'],
+        },
+      ],
+      subDirectories: [],
+      description:
+        "The Caribbean is taking Boston's beach traffic from Florida — 11% of it in 2018, 18.6% by 2025. The comeback is a story about charter planes, travel agencies, and the scheduled airlines that replaced them.",
+      date: '2026-11-28',
     },
   ],
   [
@@ -194,6 +256,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         {
           path: '/articles/responsive-react-components/page.gen.tsx',
           tags: ['page', 'generated'],
+        },
+        {
+          path: '/articles/responsive-react-components/opengraph-image.gen.tsx',
+          tags: ['generated'],
         },
       ],
       subDirectories: [],
@@ -229,6 +295,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         {
           path: '/articles/redux/redux-minus-react/page.gen.tsx',
           tags: ['page', 'generated'],
+        },
+        {
+          path: '/articles/redux/redux-minus-react/opengraph-image.gen.tsx',
+          tags: ['generated'],
         },
       ],
       subDirectories: ['/articles/redux/redux-minus-react/images'],
@@ -350,6 +420,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
           path: '/articles/redux/react-redux/page.gen.tsx',
           tags: ['page', 'generated'],
         },
+        {
+          path: '/articles/redux/react-redux/opengraph-image.gen.tsx',
+          tags: ['generated'],
+        },
       ],
       subDirectories: [],
       description:
@@ -373,6 +447,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         {
           path: '/articles/react-children/page.gen.tsx',
           tags: ['page', 'generated'],
+        },
+        {
+          path: '/articles/react-children/opengraph-image.gen.tsx',
+          tags: ['generated'],
         },
       ],
       subDirectories: ['/articles/react-children/images'],
@@ -409,6 +487,10 @@ const serializableDirectoryIndex: SerializableDirectoryIndex = [
         {
           path: '/articles/personal-finance/page.gen.tsx',
           tags: ['page', 'generated'],
+        },
+        {
+          path: '/articles/personal-finance/opengraph-image.gen.tsx',
+          tags: ['generated'],
         },
       ],
       subDirectories: ['/articles/personal-finance/images'],
