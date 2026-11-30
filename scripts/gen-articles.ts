@@ -143,7 +143,11 @@ export const contentType = 'image/png';
 export const alt = ${JSON.stringify(metadata.title)};
 
 export default function Image() {
-  return articleOgImage({ title: meta.title, date: meta.date });
+  return articleOgImage({
+    title: meta.title,
+    date: meta.date,
+    author: meta.author,
+  });
 }
   `.trim();
 
