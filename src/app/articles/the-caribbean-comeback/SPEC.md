@@ -9,11 +9,11 @@ Status: adopted Nov 29, 2026 (EJ). Metrics set chosen by EJ the same day. Format
 - **What it is:** a light, informational, one-page essay for ayhota.com, written from Aruba. Personal observation (lots of visitors from MA) opens into federal flight data.
 - **Audience:** general readers, Boston-flavored. No assumed knowledge — any industry term the piece relies on (e.g. "charter") is explained in-line.
 - **Through-line (one sentence):** Florida owned Boston's beach traffic; the Caribbean's share collapsed when the travel-agency/charter model died after 9/11 and online booking replaced it; scheduled airlines (JetBlue, then Delta) rebuilt the routes from ~2009; San Juan is the exception, dropped by American Airlines and picked up again by others.
-- **The lede:** is Aruba the new go-to beach destination for MA? **The payoff:** yes — and it's an interesting comeback story, not a new arrival.
+- **The lede:** is Aruba the new go-to beach destination for MA residents? **The payoff:** yes — and it's an interesting comeback story, not a new arrival.
 
 ## 2. Outline
 
-1. **Lede (from Aruba):** a beach full of Massachusetts visitors prompts the question — is Aruba the new go-to beach destination for MA? The data pull (BTS T-100, every nonstop passenger out of Logan back to 2000) widens it: the whole Caribbean is surging, and Florida has nearly stopped growing.
+1. **Lede (from Aruba):** a beach full of Massachusetts visitors prompts the question — is Aruba the new go-to beach destination for MA residents? The data pull (BTS T-100, every nonstop passenger in and out of Logan back to 2000) widens it: the whole Caribbean is surging, and Florida has plateaued.
 2. **The share shift:** from their low point of 11% in 2018 the Caribbean and Mexico now account for 18.6% of beach trips.
 3. **The growth trend:** the entire industry is growing but the Caribbean and Mexico flights are growing much faster.
 4. **The fall before the rise:** Surprisingly, the Caribbean and Mexico actually had an even bigger share of flights in 2000 but the market collapsed in two key ways. Many destinations relied on charters booked through travel agencies which disappeared after 9/11 and never came back because of the availability of Internet booking. And American Airlines slowly reduced its flights to the most popular Caribbean location: San Juan. 
