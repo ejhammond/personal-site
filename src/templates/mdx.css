@@ -17,6 +17,17 @@ code[data-theme*=' '] span {
 }
 
 .mdx {
+  /* Astryx's type scale jumps from 14px UI body text to 17px; long-form
+     articles use the standard 16px instead. The theme's prose rule sizes
+     paragraphs explicitly, so have them inherit this size and the
+     document's 1.5 line height. */
+  font-size: 1rem;
+
+  p {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
   /* add standard spacing after every block */
   & > * {
     margin-block-end: 16px;
@@ -75,6 +86,7 @@ code[data-theme*=' '] span {
     font-family: var(--font-family-code);
 
     &:not(pre code) {
+      font-size: inherit;
       background-color: var(--color-background-muted);
       padding-block: 2px;
       padding-inline: 5px;

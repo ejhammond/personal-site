@@ -22,7 +22,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ColorModeSwitch, // not used yet
     ColorModeImage,
     a: ({ href, children, ...props }) => (
-      <Link href={href} {...props}>
+      <Link href={href} {...props} type="inherit">
         {children}
       </Link>
     ),
